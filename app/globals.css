@@ -169,3 +169,23 @@ input { font: inherit; }
 .extra .ex-time { margin-left: auto; font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .extra .ex-name { flex: 1; min-width: 0; }
 .extra .ex-time, .lesson .time, .live-tag { white-space: nowrap; }
+.panel { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding: 16px; border-radius: 16px; background: #f8fafc; }
+.panel input { flex: 1; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 16px; outline: none; }
+.panel input:focus { border-color: var(--blue); }
+.small-primary { flex: 1; padding: 12px; border-radius: 12px; background: var(--blue); color: #fff; font-weight: 700; }
+.small-primary.danger { background: #ef4444; }
+.small-primary:disabled { opacity: .45; }
+.ok { color: #16a34a; font-size: 14px; }
+.panel .error { margin-top: 0; }
+.modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); display: grid; place-items: center; z-index: 30; padding: 24px; }
+.modal { background: #fff; border-radius: 24px; padding: 28px 24px 18px; width: 100%; max-width: 360px; text-align: center; }
+.modal h3 { font-size: 21px; margin-top: 8px; }
+.modal p { color: var(--sub); font-size: 15px; margin-top: 8px; line-height: 1.5; }
+.modal-sub { width: 100%; margin-top: 10px; padding: 12px; color: var(--sub); font-weight: 600; }
+.extra .ex-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 8px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #9333ea; flex: none; box-shadow: 0 0 0 4px rgba(147, 51, 234, .2); }
+.big-subject { word-break: keep-all; line-height: 1.25; }
+.dday { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-radius: 20px; background: #fff7ed; border: 1px solid #fed7aa; }
+.dday-label { font-weight: 800; font-size: 16px; color: #9a3412; }
+.dday-date { font-size: 13px; color: #c2410c; margin-top: 3px; opacity: .8; }
+.dday-num { font-size: 32px; font-weight: 900; color: #ea580c; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }

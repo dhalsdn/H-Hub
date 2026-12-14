@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
-import { MEAL_TYPES, formatDateKo, kst, mealForNow, mealNote, mealsOn, shiftDate } from "@/lib/school";
+import { MEAL_TYPES, formatDateKo, kst, mealNote, mealsOn, mealTarget, shiftDate } from "@/lib/school";
 
 export default function Meal({ now }) {
-  const [date, setDate] = useState(kst(now).date);
-  const [type, setType] = useState(mealForNow(now));
+  const [date, setDate] = useState(mealTarget(now).date);
+  const [type, setType] = useState(mealTarget(now).type);
   const day = mealsOn(date);
   const meal = day?.[type];
   const isToday = date === kst(now).date;

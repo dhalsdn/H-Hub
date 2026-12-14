@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useGoal } from "./Home";
 import { electiveGroup, hm } from "@/lib/school";
 import useChoices from "./useChoices";
+import { AdminPanel, PasswordChange } from "./Account";
 
 const GOALS = [60, 120, 180, 240, 300];
 
@@ -10,7 +11,7 @@ export default function MyPage({ me, onLogout }) {
   const [goal, setGoal] = useGoal();
   const [open, setOpen] = useState(false);
   const u = me.user;
-  const [choices, choose] = useChoices(u);
+  const [choices, choose] = useChoices();
   const group = electiveGroup(u);
   const blocks = group ? Object.entries(group.blocks).filter(([, opts]) => opts.length > 1) : [];
 
@@ -55,7 +56,7 @@ export default function MyPage({ me, onLogout }) {
       {blocks.length > 0 && (
         <div style={{ marginTop: 24 }}>
           <div className="section-title" style={{ fontSize: 17 }}>선택과목</div>
-          <div className="muted" style={{ fontSize: 13, marginTop: 4 }}>내가 듣는 과목을 고르면 시간표에 반영돼요 (이 기기에 저장)</div>
+          <div className="muted" style={{ fontSize: 13, marginTop: 4 }}>내가 듣는 과목을 고르면 시간표에 반영돼요 (계정에 저장돼서 다른 기기에서도 그대로예요)</div>
           {blocks.map(([b, opts]) => (
             <div className="elec" key={b}>
               <h4>{b} 시간</h4>
@@ -70,7 +71,10 @@ export default function MyPage({ me, onLogout }) {
           ))}
         </div>
       )}
-      <button className="menu-btn" style={{ marginTop: 20, color: "#dc2626" }} onClick={onLogout}>
+      <div style={{ marginTop: 24 }} />
+      <PasswordChange />
+      {u.admin && <AdminPanel />}
+      <button className="menu-btn" style={{ color: "#dc2626" }} onClick={onLogout}>
         로그아웃 <span>→</span>
       </button>
     </div>

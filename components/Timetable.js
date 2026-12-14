@@ -9,7 +9,7 @@ const COLORS = [
 ];
 
 export default function Timetable({ me, now, go }) {
-  const [choices] = useChoices(me.user);
+  const [choices] = useChoices();
   const today = todayDayName(now);
   const [day, setDay] = useState(today || "월");
   const list = daySchedule(me.user, day, choices);
@@ -44,7 +44,7 @@ export default function Timetable({ me, now, go }) {
           return (
             <div key={l.start} className={`extra${done ? " done" : ""}${live ? " now" : ""}`}>
               <span className="ex-ic">{l.icon}</span>
-              <span className="ex-name">{l.name}{live && <span className="live-tag">지금</span>}</span>
+              <span className="ex-name">{live && <span className="live-dot" />}{l.name}</span>
               <span className="ex-time">{l.start} – {l.end}</span>
             </div>
           );

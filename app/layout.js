@@ -3,6 +3,7 @@ import "./globals.css";
 export const metadata = {
   title: "H-Hub",
   description: "시간표 · 공부 타이머 · 랭킹 · 급식",
+  appleWebApp: { capable: true, title: "H-Hub", statusBarStyle: "default" },
 };
 
 export const viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };

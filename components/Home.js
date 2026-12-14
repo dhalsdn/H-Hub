@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRanking } from "./Ranking";
-import { classStatus, hasTimetable, hms, hm, kst, mealForNow, mealNote, mealsOn } from "@/lib/school";
+import { classStatus, ddayFor, formatDateKo, hasTimetable, hms, hm, mealNote, mealsOn, mealTarget } from "@/lib/school";
 import useChoices from "./useChoices";
 
 export function useGoal() {
@@ -14,11 +14,12 @@ export function useGoal() {
 export default function Home({ me, now, running, elapsed, start, stop, rankKey, go }) {
   const [goal] = useGoal();
   const total = me.today + elapsed; // 오늘 기록 + 지금 재는 중인 시간
-  const [choices] = useChoices(me.user);
+  const [choices] = useChoices();
   const { current, next } = classStatus(me.user, now, choices);
-  const mealType = mealForNow(now);
-  const meal = mealsOn(kst(now).date)?.[mealType];
-  const note = mealNote(kst(now).date);
+  const mt = mealTarget(now);
+  const meal = mealsOn(mt.date)?.[mt.type];
+  const note = mealNote(mt.date);
+  const dday = ddayFor(me.user, now);
   const rank = useRanking("day", rankKey);
   const pct = Math.min(100, (total / 60 / goal) * 100);
 
@@ -31,6 +32,16 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
         </div>
         <button className="avatar" onClick={() => go("my")}>{me.user.name[0]}</button>
       </div>
+
+      {dday && (
+        <div className="dday">
+          <div>
+            <div className="dday-label">{dday.label}</div>
+            <div className="dday-date">{formatDateKo(dday.date)}</div>
+          </div>
+          <div className="dday-num">{dday.text}</div>
+        </div>
+      )}
 
       <div className="study-card">
         <div className="study-label">
@@ -51,7 +62,7 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
 
       <div className="card" style={{ marginTop: 18, cursor: "pointer" }} onClick={() => go("meal")}>
         <div className="row between">
-          <div className="card-label"><span className="icon-chip" style={{ background: "#fef3c7" }}>🍱</span>오늘 {mealType}</div>
+          <div className="card-label"><span className="icon-chip" style={{ background: "#fef3c7" }}>🍱</span>{mt.label}</div>
           <span className="muted">›</span>
         </div>
         {meal ? (
@@ -59,7 +70,7 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
             <ul className="bullet-list">{meal.menu.slice(0, 3).map((m) => <li key={m}>{m}</li>)}</ul>
             {meal.menu.length > 3 && <div className="more">외 {meal.menu.length - 3}개 더보기</div>}
           </>
-        ) : <div className="muted" style={{ marginTop: 14 }}>{note || `오늘 ${mealType} 정보가 없어요`}</div>}
+        ) : <div className="muted" style={{ marginTop: 14 }}>{note || `${mt.label} 정보가 없어요`}</div>}
       </div>
 
       <div className="grid2">
@@ -67,7 +78,7 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
           <div className="card-label"><span className="icon-chip" style={{ background: "#eff6ff" }}>{(current || next)?.icon || "📚"}</span>{current ? "지금" : "다음 일정"}</div>
           {(current || next) ? (
             <>
-              <div className="big-subject" style={{ fontSize: (current || next).subject.length > 7 ? 18 : 22 }}>{(current || next).subject}</div>
+              <div className="big-subject" style={{ fontSize: (current || next).subject.length > 9 ? 16 : (current || next).subject.length > 6 ? 18 : 22 }}>{(current || next).subject}</div>
               <div className="muted" style={{ marginTop: 6, fontSize: 16 }}>{(current || next).start} ~ {(current || next).end}</div>
               <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>{(current || next).room}</div>
             </>
