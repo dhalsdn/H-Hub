@@ -189,3 +189,101 @@ input { font: inherit; }
 .dday-label { font-weight: 800; font-size: 16px; color: #9a3412; }
 .dday-date { font-size: 13px; color: #c2410c; margin-top: 3px; opacity: .8; }
 .dday-num { font-size: 32px; font-weight: 900; color: #ea580c; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+
+/* ---- 새 기능 ---- */
+.seg.mini button { padding: 7px 10px; font-size: 13px; }
+.subj-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.subj-pick button { padding: 7px 11px; border-radius: 10px; background: var(--bg); color: var(--sub); font-size: 13px; font-weight: 600; }
+.subj-pick button.on { background: var(--blue); color: #fff; }
+.subj-pick.on-dark { margin-bottom: 12px; position: relative; z-index: 1; }
+.subj-pick.on-dark button { background: rgba(255,255,255,.14); color: rgba(255,255,255,.85); }
+.subj-pick.on-dark button.on { background: #fff; color: var(--blue); }
+.subj-tag { margin-left: 6px; font-size: 12px; background: rgba(255,255,255,.2); padding: 2px 8px; border-radius: 8px; }
+.study-btn.yaja { margin-top: 10px; background: rgba(15, 23, 42, .35); color: #fff; font-size: 15px; padding: 13px; border: 1px solid rgba(255,255,255,.35); }
+.cheer-got { margin-top: 12px; font-size: 13px; position: relative; z-index: 1; background: rgba(255,255,255,.15); padding: 8px 12px; border-radius: 12px; }
+.ring-subj { margin-top: 6px; font-size: 14px; color: var(--sub); font-weight: 600; }
+.notice { margin-top: 18px; display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 15px; line-height: 1.45; }
+.notice button { color: #64748b; padding: 0 2px; }
+.my-ddays { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; }
+.my-dday { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px; background: #f8fafc; border: 1px solid var(--line); cursor: pointer; font-size: 14px; }
+.my-dday span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--sub); }
+.my-dday b { color: #ea580c; white-space: nowrap; }
+.events { list-style: none; margin-top: 10px; }
+.events li { display: flex; gap: 12px; align-items: center; padding: 8px 0; font-size: 15px; border-bottom: 1px solid #f1f5f9; }
+.events li:last-child { border-bottom: 0; }
+.ev-date { color: var(--faint); font-size: 13px; width: 86px; flex: none; white-space: nowrap; }
+.ev-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev-left { font-weight: 700; color: #16a34a; font-size: 13px; }
+.cheer { margin-left: 2px; font-size: 15px; padding: 2px 4px; border-radius: 8px; filter: grayscale(1); opacity: .55; transition: all .2s; }
+.cheer:hover { filter: none; opacity: 1; }
+.cheer.done { filter: none; opacity: 1; cursor: default; }
+.menu-name { flex: 1; min-width: 0; cursor: default; }
+.hot { margin-left: 8px; font-size: 11px; background: #fee2e2; color: #dc2626; padding: 2px 6px; border-radius: 6px; font-weight: 700; vertical-align: 2px; }
+.al-dot { margin-left: 6px; font-size: 13px; color: var(--faint); cursor: pointer; }
+.al-info { font-size: 12px; color: #c2410c; margin-top: 4px; }
+.like { display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 10px; font-size: 15px; background: var(--bg); filter: grayscale(1); opacity: .6; }
+.like span { font-size: 13px; font-weight: 700; color: var(--sub); }
+.like.on { filter: none; opacity: 1; background: #dbeafe; }
+.like.on span { color: var(--blue); }
+.x-btn { color: var(--faint); padding: 4px 8px; }
+.panel textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 15px; resize: vertical; outline: none; }
+.bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 14px; }
+.bar { text-align: center; }
+.bar-val { font-size: 11px; color: var(--faint); height: 16px; }
+.bar-track { height: 100px; background: var(--bg); border-radius: 8px; display: flex; align-items: flex-end; overflow: hidden; }
+.bar-track div { width: 100%; background: #93c5fd; border-radius: 8px; min-height: 0; transition: height .4s; }
+.bar.today .bar-track div { background: var(--blue); }
+.bar-day { font-size: 12px; color: var(--sub); margin-top: 6px; }
+.bar.today .bar-day { color: var(--blue); font-weight: 800; }
+.heat { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 14px; }
+.heat-h { text-align: center; font-size: 11px; color: var(--faint); }
+.heat-c { aspect-ratio: 1; border-radius: 8px; display: grid; place-items: center; font-size: 11px; color: var(--sub); background: var(--bg); }
+.heat-c.l1, .heat-legend .l1 { background: #dbeafe; }
+.heat-c.l2, .heat-legend .l2 { background: #93c5fd; }
+.heat-c.l3, .heat-legend .l3 { background: #3b82f6; color: #fff; }
+.heat-c.l4, .heat-legend .l4 { background: #1d4ed8; color: #fff; }
+.heat-c.today { outline: 2px solid #f59e0b; }
+.heat-legend { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--sub); margin-top: 10px; }
+.heat-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.subj-bar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; margin: 14px 0 6px; }
+.subj-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 15px; }
+.subj-row i { width: 10px; height: 10px; border-radius: 3px; }
+.subj-row b { width: 70px; text-align: right; }
+
+/* ---- 다크 모드 ---- */
+[data-theme="dark"] {
+  --bg: #1e293b; --card: #111827; --line: #334155; --text: #e5e7eb; --sub: #a1a1aa; --faint: #8b95a5; --blue-soft: #1e3a5f;
+  color-scheme: dark;
+}
+[data-theme="dark"] html, [data-theme="dark"] body { background: #020617; }
+[data-theme="dark"] .app { background: #0b1120; }
+[data-theme="dark"] .card, [data-theme="dark"] .menu-btn, [data-theme="dark"] .lesson, [data-theme="dark"] .elec,
+[data-theme="dark"] .modal, [data-theme="dark"] .menu-list { background: var(--card); box-shadow: none; border-color: var(--line); }
+[data-theme="dark"] .menu-list li, [data-theme="dark"] .events li { border-color: var(--line); }
+[data-theme="dark"] .rank-row, [data-theme="dark"] .days button, [data-theme="dark"] .extra, [data-theme="dark"] .panel,
+[data-theme="dark"] .my-dday, [data-theme="dark"] .note { background: #172033; }
+[data-theme="dark"] .days button.on { background: var(--blue); }
+[data-theme="dark"] .rank-row.me { background: #1e3a5f; border-color: #1d4ed8; }
+[data-theme="dark"] .rank-no { background: #334155; color: #cbd5e1; }
+[data-theme="dark"] .seg button.on { background: #334155; color: #fff; }
+[data-theme="dark"] .nav { background: rgba(11, 17, 32, .95); }
+[data-theme="dark"] .stat { background: #172033 !important; border-color: var(--line) !important; }
+[data-theme="dark"] .icon-chip { background: #1e293b !important; }
+[data-theme="dark"] .panel input, [data-theme="dark"] .panel textarea, [data-theme="dark"] .field input { background: #0b1120; color: var(--text); border-color: var(--line); }
+[data-theme="dark"] .dday { background: #2a1a0e; border-color: #7c2d12; }
+[data-theme="dark"] .dday-label { color: #fdba74; }
+[data-theme="dark"] .dday-date { color: #fb923c; }
+[data-theme="dark"] .notice { background: #172554; border-color: #1e40af; color: #bfdbfe; }
+[data-theme="dark"] .warn { background: #2a1a0e; border-color: #9a3412; color: #fdba74; }
+[data-theme="dark"] .kcal { background: #422006; color: #fcd34d; }
+[data-theme="dark"] .pick-banner, [data-theme="dark"] .extra.now { background: #2e1065; border-color: #7e22ce; color: #e9d5ff; }
+[data-theme="dark"] .tag { background: #1e3a8a; color: #bfdbfe; }
+[data-theme="dark"] .blk { background: #334155; }
+[data-theme="dark"] .like.on { background: #1e3a8a; }
+[data-theme="dark"] .heat-c.l1, [data-theme="dark"] .heat-legend .l1 { background: #1e3a5f; color: #cbd5e1; }
+[data-theme="dark"] .heat-c.l2, [data-theme="dark"] .heat-legend .l2 { background: #1d4ed8; color: #fff; }
+[data-theme="dark"] .bar-track div { background: #1e40af; }
+[data-theme="dark"] .bar.today .bar-track div { background: #3b82f6; }
+[data-theme="dark"] .toast { background: #e5e7eb; color: #0f172a; }
+[data-theme="dark"] .ring-wrap circle:first-child { stroke: #1e293b; }
+[data-theme="dark"] .big-subject { color: #60a5fa; }

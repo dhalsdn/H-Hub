@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRanking } from "./Ranking";
-import { classStatus, ddayFor, formatDateKo, hasTimetable, hms, hm, mealNote, mealsOn, mealTarget } from "@/lib/school";
+import { classStatus, ddayFor, formatDateKo, hasTimetable, hms, hm, kst, mealNote, mealsOn, mealTarget, personalDdays, yajaTarget } from "@/lib/school";
 import useChoices from "./useChoices";
+import SubjectPicker from "./SubjectPicker";
+import { useMonthMeals, useSubject } from "./hooks";
 
 export function useGoal() {
   const [goal, setGoal] = useState(180);
@@ -17,9 +19,19 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
   const [choices] = useChoices();
   const { current, next } = classStatus(me.user, now, choices);
   const mt = mealTarget(now);
-  const meal = mealsOn(mt.date)?.[mt.type];
-  const note = mealNote(mt.date);
+  const month = useMonthMeals(mt.date);
+  const meal = mealsOn(mt.date, month)?.[mt.type];
+  const note = mealNote(mt.date, month);
   const dday = ddayFor(me.user, now);
+  const mine = personalDdays(me.ddays, now).slice(0, 3);
+  const [subject, setSubject] = useSubject();
+  const yaja = yajaTarget(now);
+  const today = kst(now).date;
+  const events = (me.board?.events || []).filter((e) => e.date >= today).slice(0, 3);
+  const notice = me.board?.notice;
+  const [hidden, setHidden] = useState(null);
+  useEffect(() => { setHidden(localStorage.getItem("hhub_notice_seen")); }, []);
+  const hideNotice = () => { localStorage.setItem("hhub_notice_seen", String(notice.at)); setHidden(String(notice.at)); };
   const rank = useRanking("day", rankKey);
   const pct = Math.min(100, (total / 60 / goal) * 100);
 
@@ -33,6 +45,14 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
         <button className="avatar" onClick={() => go("my")}>{me.user.name[0]}</button>
       </div>
 
+      {notice && hidden !== String(notice.at) && (
+        <div className="notice">
+          <span>📢</span>
+          <div style={{ flex: 1 }}>{notice.text}</div>
+          <button onClick={hideNotice} aria-label="공지 닫기">✕</button>
+        </div>
+      )}
+
       {dday && (
         <div className="dday">
           <div>
@@ -42,22 +62,41 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
           <div className="dday-num">{dday.text}</div>
         </div>
       )}
+      {mine.length > 0 && (
+        <div className="my-ddays">
+          {mine.map((d, i) => (
+            <div key={i} className="my-dday" onClick={() => go("my")}>
+              <span>{d.label}</span><b>{d.text}</b>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className="study-card">
         <div className="study-label">
           <span className={`dot${running ? " live" : ""}`} />
-          {running ? (running.target ? "타이머로 공부 중" : "공부 중") : "오늘 공부"}
+          {running ? (running.mode === "yaja" ? "야자 모드로 공부 중 🌙" : running.target ? "타이머로 공부 중" : "공부 중") : "오늘 공부"}
+          {running?.subject && <span className="subj-tag">{running.subject}</span>}
         </div>
         <div className="study-time">{hms(total)}</div>
         {running ? (
           <button className="study-btn stop" onClick={() => stop()}>공부 종료</button>
         ) : (
-          <button className="study-btn" onClick={() => start()}>공부 시작</button>
+          <>
+            <SubjectPicker value={subject} onChange={setSubject} dark />
+            <button className="study-btn" onClick={() => start(null, subject)}>공부 시작</button>
+            {yaja && (
+              <button className="study-btn yaja" onClick={() => start(yaja.sec, subject, "yaja")}>
+                🌙 야자 모드 · {yaja.end}까지
+              </button>
+            )}
+          </>
         )}
         <div className="goal">
           오늘 목표 {hm(goal * 60)} · {Math.floor(pct)}%
           <div className="goal-bar"><div style={{ width: `${pct}%` }} /></div>
         </div>
+        {me.cheers?.today > 0 && <div className="cheer-got">🔥 오늘 친구 {me.cheers.today}명이 응원했어요</div>}
       </div>
 
       <div className="card" style={{ marginTop: 18, cursor: "pointer" }} onClick={() => go("meal")}>
@@ -101,6 +140,24 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
           </ol>
         </div>
       </div>
+
+      {events.length > 0 && (
+        <div className="card" style={{ marginTop: 14 }}>
+          <div className="card-label"><span className="icon-chip" style={{ background: "#f0fdf4" }}>📅</span>다가오는 일정</div>
+          <ul className="events">
+            {events.map((e, i) => {
+              const left = Math.round((new Date(e.date + "T00:00:00Z") - new Date(today + "T00:00:00Z")) / 86400000);
+              return (
+                <li key={i}>
+                  <span className="ev-date">{formatDateKo(e.date).replace(/^\d+년 /, "").replace("요일", "")}</span>
+                  <span className="ev-title">{e.title}</span>
+                  <span className="ev-left">{left === 0 ? "오늘" : `D-${left}`}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

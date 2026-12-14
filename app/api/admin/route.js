@@ -2,12 +2,30 @@ import { NextResponse } from "next/server";
 import { store } from "@/lib/store";
 import { currentUser, parseStudentId } from "@/lib/auth";
 import { dateKey, weekKey } from "@/lib/time";
+import { setNotice, addEvent, removeEvent, getBoard } from "@/lib/board";
+import { clearRankCache } from "@/lib/study";
 
 // 관리자 기능: 학번 조회 / 비밀번호 초기화 / 계정 삭제
 export async function POST(req) {
   const me = await currentUser();
   if (!me?.admin) return NextResponse.json({ error: "관리자만 쓸 수 있어요." }, { status: 403 });
-  const { action, id = "" } = await req.json().catch(() => ({}));
+  const body = await req.json().catch(() => ({}));
+  const { action, id = "" } = body;
+
+  // 공지·학사일정 (학번 필요 없음)
+  if (action === "notice") {
+    await setNotice(body.text);
+    return NextResponse.json({ ok: true, message: body.text?.trim() ? "공지를 올렸어요." : "공지를 내렸어요.", board: await getBoard() });
+  }
+  if (action === "addEvent" || action === "removeEvent") {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(body.date || "")) || !String(body.title || "").trim()) {
+      return NextResponse.json({ error: "날짜와 일정 이름을 입력해 주세요." }, { status: 400 });
+    }
+    if (action === "addEvent") await addEvent(body.date, body.title);
+    else await removeEvent(body.date, body.title);
+    return NextResponse.json({ ok: true, message: action === "addEvent" ? "일정을 추가했어요." : "일정을 지웠어요.", board: await getBoard() });
+  }
+
   const sid = String(id).trim();
   const info = parseStudentId(sid);
   if (!info) return NextResponse.json({ error: "학번 5자리를 확인해 주세요." }, { status: 400 });
@@ -30,6 +48,10 @@ export async function POST(req) {
     await store.del(`days:${sid}`);
     await store.zrem(`day:${dateKey()}:${info.grade}`, sid);
     await store.zrem(`week:${weekKey()}:${info.grade}`, sid);
+    await store.hdel(`names:${info.grade}`, sid);
+    await store.del(`hist:${sid}`);
+    await store.del(`subj:${sid}`);
+    clearRankCache();
     return NextResponse.json({ ok: true, message: `${sid} 계정을 삭제했어요. 이제 이 학번으로 새로 가입할 수 있어요.` });
   }
   return NextResponse.json({ error: "알 수 없는 요청이에요." }, { status: 400 });

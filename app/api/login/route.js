@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { store } from "@/lib/store";
 import { parseStudentId, hashPin, checkPin, createSession } from "@/lib/auth";
+import { rememberName } from "@/lib/study";
 
 export async function POST(req) {
   const { id = "", name = "", pin = "" } = await req.json().catch(() => ({}));
@@ -16,6 +17,7 @@ export async function POST(req) {
       return NextResponse.json({ error: "처음 로그인이에요. 이름을 입력해 주세요.", needName: true }, { status: 400 });
     }
     await store.hset(`user:${sid}`, { name: nm, pin: hashPin(String(pin)), since: Date.now() });
+    await rememberName(sid, Number(sid[0]), nm);
   } else if (!user.pin) {
     // 관리자가 비밀번호를 초기화한 계정: 이번에 입력한 번호가 새 비밀번호
     await store.hset(`user:${sid}`, { pin: hashPin(String(pin)), since: Date.now() });

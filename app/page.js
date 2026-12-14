@@ -42,9 +42,9 @@ export default function App() {
   const elapsed = running ? Math.max(0, (now - running.start) / 1000) : 0;
   const limit = running ? running.target || MAX_SESSION_SEC : 0;
 
-  const start = async (target = null) => {
+  const start = async (target = null, subject = null, mode = null) => {
     const res = await fetch("/api/study/start", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target }),
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target, subject, mode }),
     });
     const data = await res.json();
     if (data.now) offset.current = data.now - Date.now();
@@ -65,14 +65,14 @@ export default function App() {
     try {
       const res = await fetch("/api/study/stop", { method: "POST" });
       const { added } = await res.json();
-      if (reason === "finished") { beep(); showToast("타이머 완료! 수고했어요 👏"); }
+      if (reason === "finished") { beep(); showToast(running?.mode === "yaja" ? "야자 한 차시 끝! 수고했어요 🌙" : "타이머 완료! 수고했어요 👏"); }
       else if (reason === "nocheck") showToast("확인이 없어서 자동으로 끝냈어요. 마지막 확인 후 100분까지만 기록돼요");
       else if (added) showToast(added < 60 ? `${added}초 기록했어요` : `${Math.floor(added / 60)}분 기록했어요`);
       else showToast("10초 미만은 기록되지 않아요");
       await load();
       setRankKey((k) => k + 1);
     } finally { stopping.current = false; }
-  }, [load]);
+  }, [load, running]);
 
   // 집중 확인: 마지막 확인 후 90분이 지나면 묻고, 100분까지 답이 없으면 종료
   const lastPing = running ? running.lastPing || running.start : 0;
@@ -91,14 +91,14 @@ export default function App() {
   if (me === undefined) return <div className="app" />;
   if (me === null) return <div className="app"><Login onDone={load} /></div>;
 
-  const props = { me, now, running, elapsed, start, stop, rankKey, go: setTab };
+  const props = { me, now, running, elapsed, start, stop, rankKey, go: setTab, toast: showToast, reload: load };
   return (
     <div className="app">
       {tab === "home" && <Home {...props} />}
       {tab === "timer" && <Timer {...props} />}
       {tab === "meal" && <Meal now={now} />}
       {tab === "table" && <Timetable me={me} now={now} go={setTab} />}
-      {tab === "my" && <MyPage me={me} onLogout={async () => { await fetch("/api/logout", { method: "POST" }); setMe(null); setTab("home"); }} />}
+      {tab === "my" && <MyPage me={me} reload={load} toast={showToast} onLogout={async () => { await fetch("/api/logout", { method: "POST" }); setMe(null); setTab("home"); }} />}
       <Nav tab={tab} setTab={setTab} />
       {toast && <div className="toast">{toast}</div>}
       {needCheck && (

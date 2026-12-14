@@ -1,13 +1,71 @@
 "use client";
 import { useState } from "react";
 import { useGoal } from "./Home";
-import { electiveGroup, hm } from "@/lib/school";
+import { electiveGroup, hm, personalDdays } from "@/lib/school";
 import useChoices from "./useChoices";
 import { AdminPanel, PasswordChange } from "./Account";
+import Records from "./Records";
+import { postJSON, useTheme } from "./hooks";
+
+// 나만의 D-day (시험, 수행평가, 대회 등)
+function DdayEditor({ me, reload, toast }) {
+  const [open, setOpen] = useState(false);
+  const [label, setLabel] = useState("");
+  const [date, setDate] = useState("");
+  const list = me.ddays || [];
+  const save = async (next) => {
+    const d = await postJSON("/api/ddays", { list: next });
+    if (d.ok) { await reload(); setLabel(""); setDate(""); } else toast(d.error);
+  };
+  const shown = personalDdays(list);
+  return (
+    <>
+      <button className="menu-btn" onClick={() => setOpen(!open)}>
+        나만의 D-day <span className="muted">{list.length}개 {open ? "▴" : "▾"}</span>
+      </button>
+      {open && (
+        <div className="panel">
+          {list.map((d, i) => {
+            const left = shown.find((x) => x.label === d.label && x.date === d.date);
+            return (
+              <div key={i} className="row gap">
+                <div style={{ flex: 1 }}><b>{d.label}</b> <span className="muted" style={{ fontSize: 13 }}>{d.date}</span></div>
+                <span style={{ fontWeight: 800, color: "#ea580c" }}>{left ? left.text : "지남"}</span>
+                <button className="x-btn" aria-label="삭제" onClick={() => save(list.filter((_, j) => j !== i))}>✕</button>
+              </div>
+            );
+          })}
+          {list.length < 5 && (
+            <>
+              <input placeholder="이름 (예: 기말고사)" value={label} maxLength={20} onChange={(e) => setLabel(e.target.value)} />
+              <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+              <button className="small-primary" disabled={!label.trim() || !date} onClick={() => save([...list, { label: label.trim(), date }])}>추가</button>
+            </>
+          )}
+          <div className="muted" style={{ fontSize: 12 }}>홈 화면에 가까운 순서로 3개까지 보여요.</div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function ThemePicker() {
+  const [theme, setTheme] = useTheme();
+  return (
+    <div className="menu-btn" style={{ cursor: "default" }}>
+      화면 모드
+      <div className="seg mini" style={{ width: 180 }}>
+        {[["system", "자동"], ["light", "라이트"], ["dark", "다크"]].map(([k, l]) => (
+          <button key={k} className={theme === k ? "on" : ""} onClick={() => setTheme(k)}>{l}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const GOALS = [60, 120, 180, 240, 300];
 
-export default function MyPage({ me, onLogout }) {
+export default function MyPage({ me, onLogout, reload, toast }) {
   const [goal, setGoal] = useGoal();
   const [open, setOpen] = useState(false);
   const u = me.user;
@@ -41,7 +99,11 @@ export default function MyPage({ me, onLogout }) {
             <span>연속 기록</span><b style={{ color: "#dc2626" }}>{me.streak}일</b>
           </div>
         </div>
+        <div className="muted" style={{ fontSize: 13, marginTop: 12 }}>🔥 받은 응원 오늘 {me.cheers?.today || 0}개 · 전체 {me.cheers?.total || 0}개</div>
       </div>
+
+      <div className="section-title" style={{ fontSize: 17, marginTop: 26 }}>내 기록</div>
+      <Records refreshKey={me.today} />
 
       <button className="menu-btn" style={{ marginTop: 20 }} onClick={() => setOpen(!open)}>
         공부 목표 <span className="muted">{hm(goal * 60)} {open ? "▴" : "▾"}</span>
@@ -72,8 +134,10 @@ export default function MyPage({ me, onLogout }) {
         </div>
       )}
       <div style={{ marginTop: 24 }} />
+      <DdayEditor me={me} reload={reload} toast={toast} />
+      <ThemePicker />
       <PasswordChange />
-      {u.admin && <AdminPanel />}
+      {u.admin && <AdminPanel board={me.board} reload={reload} />}
       <button className="menu-btn" style={{ color: "#dc2626" }} onClick={onLogout}>
         로그아웃 <span>→</span>
       </button>
