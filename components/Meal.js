@@ -83,7 +83,7 @@ export default function Meal({ now }) {
         </>
       ) : (
         <div className="empty" style={{ marginTop: 30 }}>
-          {note || (day ? `${type} 정보가 없어요` : month ? "이 날은 급식 정보가 없어요" : "불러오는 중…")}
+          {note || (day ? `${type} 정보가 없어요` : month?.source === "error" ? `급식을 불러오지 못했어요 (${month.error})` : month ? "이 날은 급식 정보가 없어요" : "불러오는 중…")}
         </div>
       )}
 
