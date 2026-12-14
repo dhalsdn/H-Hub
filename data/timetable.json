@@ -1,0 +1,2812 @@
+{
+ "_설명": "2026학년도 2학기 전체 시간표. 반 키는 학년-반. block(A~E)은 선택과목 시간으로, electives에 반별 선택지가 있다. 교시 시간(periods)은 학교 실제 시간에 맞게 고칠 것.",
+ "periods": [
+  {
+   "period": 1,
+   "start": "08:10",
+   "end": "09:00"
+  },
+  {
+   "period": 2,
+   "start": "09:10",
+   "end": "10:00"
+  },
+  {
+   "period": 3,
+   "start": "10:10",
+   "end": "11:00"
+  },
+  {
+   "period": 4,
+   "start": "11:10",
+   "end": "12:00"
+  },
+  {
+   "period": 5,
+   "start": "13:10",
+   "end": "14:00"
+  },
+  {
+   "period": 6,
+   "start": "14:10",
+   "end": "15:00"
+  },
+  {
+   "period": 7,
+   "start": "15:10",
+   "end": "16:00"
+  }
+ ],
+ "_daily설명": "매일 공통 일정 (점심·청소·8교시·석식·야자). 시간표에 교시 사이사이 함께 표시된다.",
+ "daily": [
+  {
+   "name": "점심시간",
+   "start": "12:00",
+   "end": "13:10",
+   "icon": "🍚"
+  },
+  {
+   "name": "청소시간",
+   "start": "16:00",
+   "end": "16:20",
+   "icon": "🧹"
+  },
+  {
+   "name": "8교시 (자습 · 방과후)",
+   "start": "16:20",
+   "end": "17:10",
+   "icon": "✏️"
+  },
+  {
+   "name": "석식시간",
+   "start": "17:10",
+   "end": "18:20",
+   "icon": "🍱"
+  },
+  {
+   "name": "야간자율학습 1차시",
+   "start": "18:20",
+   "end": "20:00",
+   "icon": "🌙"
+  },
+  {
+   "name": "쉬는시간",
+   "start": "20:00",
+   "end": "20:20",
+   "icon": "☕"
+  },
+  {
+   "name": "야간자율학습 2차시",
+   "start": "20:20",
+   "end": "22:00",
+   "icon": "🌙"
+  }
+ ],
+ "electives": [
+  {
+   "id": "2-front",
+   "name": "2학년 앞반 (1~4반)",
+   "grade": 2,
+   "classes": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "blocks": {
+    "A": [
+     {
+      "subject": "경제",
+      "room": "2-1"
+     },
+     {
+      "subject": "역학과 에너지",
+      "room": "지능형과학실"
+     },
+     {
+      "subject": "물질과 에너지",
+      "room": "2-B"
+     },
+     {
+      "subject": "화학반응의 세계",
+      "room": "창의융합실"
+     }
+    ],
+    "B": [
+     {
+      "subject": "동아시아 역사 기행",
+      "room": "2-2"
+     },
+     {
+      "subject": "역학과 에너지",
+      "room": "2-1"
+     },
+     {
+      "subject": "화학반응의 세계",
+      "room": "창의융합실"
+     },
+     {
+      "subject": "생명의 유전",
+      "room": "2-B"
+     }
+    ],
+    "C": [
+     {
+      "subject": "법과 사회",
+      "room": "2-1"
+     },
+     {
+      "subject": "역학과 에너지",
+      "room": "지능형과학실"
+     },
+     {
+      "subject": "전자기와 양자",
+      "room": "2-2"
+     },
+     {
+      "subject": "물질과 에너지",
+      "room": "2-3"
+     },
+     {
+      "subject": "생명의 유전",
+      "room": "2-4"
+     }
+    ],
+    "D": [
+     {
+      "subject": "한국지리 탐구",
+      "room": "2-2"
+     },
+     {
+      "subject": "물질과 에너지",
+      "room": "2-3"
+     },
+     {
+      "subject": "화학반응의 세계",
+      "room": "창의융합실"
+     },
+     {
+      "subject": "생명의 유전",
+      "room": "2-4"
+     },
+     {
+      "subject": "지구시스템과학",
+      "room": "지구과학실"
+     }
+    ]
+   }
+  },
+  {
+   "id": "3-front",
+   "name": "3학년 앞반 (1~4반)",
+   "grade": 3,
+   "classes": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "blocks": {
+    "D": [
+     {
+      "subject": "사회문제 탐구",
+      "room": "2-C"
+     },
+     {
+      "subject": "물리학 실험",
+      "room": "지능형과학실"
+     },
+     {
+      "subject": "생명과학 실험",
+      "room": "3-1"
+     }
+    ],
+    "E": [
+     {
+      "subject": "지역 이해",
+      "room": "3-2"
+     },
+     {
+      "subject": "화학 실험",
+      "room": "3-3"
+     },
+     {
+      "subject": "생명과학 실험",
+      "room": "3-1"
+     },
+     {
+      "subject": "지구과학 실험",
+      "room": "지구과학실"
+     }
+    ]
+   }
+  },
+  {
+   "id": "3-back",
+   "name": "3학년 뒷반 (5, 6반)",
+   "grade": 3,
+   "classes": [
+    5,
+    6
+   ],
+   "blocks": {
+    "D": [
+     {
+      "subject": "화학 실험",
+      "room": "2-C"
+     }
+    ],
+    "E": [
+     {
+      "subject": "생명과학 실험",
+      "room": "2-C"
+     }
+    ]
+   }
+  }
+ ],
+ "classes": {
+  "1-1": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "한승재"
+    },
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "이만식"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "정용학"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    }
+   ],
+   "화": [
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "김건정"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "이성찬"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "통합사회2",
+     "teacher": "강병일"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "정일"
+    },
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "이만식"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "한승재"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "과학탐구실험2",
+     "teacher": "노민지"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    }
+   ]
+  },
+  "1-2": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "강병일"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "노민지"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    }
+   ],
+   "화": [
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "과학탐구실험2",
+     "teacher": "노민지"
+    },
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "정일"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "강병일"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "박경애"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "이만식"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "한승재"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "이만식"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "김건정"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    }
+   ]
+  },
+  "1-3": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "한승재"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    }
+   ],
+   "화": [
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "정용학"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "김건정"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "생명과학",
+     "teacher": "이성찬"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "이만식"
+    },
+    {
+     "subject": "과학탐구실험2",
+     "teacher": "노민지"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "강병일"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "한승재"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "정일"
+    }
+   ]
+  },
+  "1-4": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "이만식"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "강병일"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    }
+   ],
+   "화": [
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "한승재"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "노민지"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "정일"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    },
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "생명과학",
+     "teacher": "박경애"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    },
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "김건정"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "강병일"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    },
+    {
+     "subject": "과학탐구실험2",
+     "teacher": "노민지"
+    }
+   ]
+  },
+  "1-5": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "강병일"
+    }
+   ],
+   "화": [
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "정일"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "한승재"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "이만식"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "정용학"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "과학탐구실험2",
+     "teacher": "노민지"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "김건정"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "이성찬"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "한승재"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    }
+   ]
+  },
+  "1-6": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    }
+   ],
+   "화": [
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    },
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "제민지"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "김건정"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "강병일"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김유경"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "통합과학2",
+     "teacher": "노민지"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "강병일"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "통합과학2",
+     "teacher": "정일"
+    },
+    {
+     "subject": "미술창작",
+     "teacher": "이정미",
+     "room": "미술실"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "정아영"
+    },
+    {
+     "subject": "대수",
+     "teacher": "김수인"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    },
+    {
+     "subject": "한국사2",
+     "teacher": "이유진"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "강성은"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "생명과학",
+     "teacher": "박경애"
+    },
+    {
+     "subject": "과학탐구실험2",
+     "teacher": "노민지"
+    },
+    {
+     "subject": "공통영어2",
+     "teacher": "이만식"
+    },
+    {
+     "subject": "체육2",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "화법과 언어",
+     "teacher": "김경운"
+    },
+    {
+     "subject": "통합사회2",
+     "teacher": "한승재"
+    }
+   ]
+  },
+  "2-1": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "block": "D"
+    }
+   ],
+   "화": [
+    {
+     "block": "D"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "이만식"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김민지"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "영어II",
+     "teacher": "이만식"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김해나"
+    },
+    {
+     "block": "D"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    }
+   ]
+  },
+  "2-2": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "이만식"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "block": "D"
+    }
+   ],
+   "화": [
+    {
+     "block": "D"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "이만식"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김해나"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김민지"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "block": "D"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    }
+   ]
+  },
+  "2-3": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "block": "D"
+    }
+   ],
+   "화": [
+    {
+     "block": "D"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김민지"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    },
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김해나"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    },
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    },
+    {
+     "block": "D"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "이만식"
+    }
+   ]
+  },
+  "2-4": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "block": "D"
+    }
+   ],
+   "화": [
+    {
+     "block": "D"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김민지"
+    },
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김해나"
+    },
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "이만식"
+    },
+    {
+     "block": "B"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    },
+    {
+     "block": "D"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    },
+    {
+     "block": "C"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "block": "A"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    }
+   ]
+  },
+  "2-5": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "subject": "역학과 에너지",
+     "teacher": "윤희연"
+    },
+    {
+     "subject": "생물의 유전",
+     "teacher": "이성찬"
+    },
+    {
+     "subject": "물질과 에너지",
+     "teacher": "정용학"
+    },
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김민지"
+    }
+   ],
+   "화": [
+    {
+     "subject": "영어II",
+     "teacher": "이만식"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    },
+    {
+     "subject": "역학과 에너지",
+     "teacher": "윤희연"
+    },
+    {
+     "subject": "화학반응의 세계",
+     "teacher": "정일"
+    },
+    {
+     "subject": "물질과 에너지",
+     "teacher": "정유빈"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "subject": "생물의 유전",
+     "teacher": "이성찬"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "역학과 에너지",
+     "teacher": "윤희연"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김해나"
+    },
+    {
+     "subject": "화학반응의 세계",
+     "teacher": "정용학"
+    },
+    {
+     "subject": "물질과 에너지",
+     "teacher": "정유빈"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    },
+    {
+     "subject": "화학반응의 세계",
+     "teacher": "정일"
+    },
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "subject": "생물의 유전",
+     "teacher": "이성찬"
+    }
+   ]
+  },
+  "2-6": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "생물의 유전",
+     "teacher": "이성찬"
+    },
+    {
+     "subject": "화학반응의 세계",
+     "teacher": "정용학"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "이만식"
+    }
+   ],
+   "화": [
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "subject": "물질과 에너지",
+     "teacher": "정용학"
+    },
+    {
+     "subject": "생물의 유전",
+     "teacher": "이성찬"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김민지"
+    },
+    {
+     "subject": "역학과 에너지",
+     "teacher": "윤희연"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김해나"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "황광선"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "정유진"
+    },
+    {
+     "subject": "주제탐구독서",
+     "teacher": "김유화"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "스포츠생활2",
+     "teacher": "송재원"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "확률과 통계",
+     "teacher": "윤준민"
+    },
+    {
+     "subject": "화학반응의 세계",
+     "teacher": "정일"
+    },
+    {
+     "subject": "역학과 에너지",
+     "teacher": "윤희연"
+    },
+    {
+     "subject": "물질과 에너지",
+     "teacher": "정유빈"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "물질과 에너지",
+     "teacher": "정유빈"
+    },
+    {
+     "subject": "화학반응의 세계",
+     "teacher": "정일"
+    },
+    {
+     "subject": "미적분II",
+     "teacher": "이상봉"
+    },
+    {
+     "subject": "영어II",
+     "teacher": "최유진"
+    },
+    {
+     "subject": "생물의 유전",
+     "teacher": "이성찬"
+    },
+    {
+     "subject": "역학과 에너지",
+     "teacher": "윤희연"
+    }
+   ]
+  },
+  "3-1": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "스포츠생활",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "김일동"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "정유진"
+    },
+    {
+     "subject": "수학과제탐구",
+     "teacher": "전상호"
+    }
+   ],
+   "화": [
+    {
+     "block": "D"
+    },
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    },
+    {
+     "subject": "수학과제탐구",
+     "teacher": "전상호"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "김민지"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "수학과제탐구",
+     "teacher": "이상봉"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "강재윤"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "강재윤"
+    },
+    {
+     "subject": "수학과제탐구",
+     "teacher": "황광선"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "subject": "수학과제탐구",
+     "teacher": "전상호"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    }
+   ]
+  },
+  "3-2": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "김민지"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "강재윤"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "황광선"
+    }
+   ],
+   "화": [
+    {
+     "block": "D"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "김일동"
+    },
+    {
+     "subject": "스포츠생활",
+     "teacher": "김병욱"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "강재윤"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "윤준민"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "이상봉"
+    }
+   ]
+  },
+  "3-3": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    }
+   ],
+   "화": [
+    {
+     "block": "D"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "김일동"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "황광선"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "이상봉"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "심화국어",
+     "teacher": "강재윤"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "강재윤"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "정유진"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "김민지"
+    },
+    {
+     "subject": "스포츠생활",
+     "teacher": "김병욱"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    }
+   ]
+  },
+  "3-4": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "김일동"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "윤준민"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "이상봉"
+    }
+   ],
+   "화": [
+    {
+     "block": "D"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "강재윤"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "강재윤"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "subject": "스포츠생활",
+     "teacher": "송재원"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "김민지"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "황광선"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "강재윤"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "장정원"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    }
+   ]
+  },
+  "3-5": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "강재윤"
+    }
+   ],
+   "화": [
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "김일동"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "황광선"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "block": "E"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "장정원"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "강재윤"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "정유진"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "스포츠생활",
+     "teacher": "송재원"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "이상봉"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "김민지"
+    },
+    {
+     "block": "E"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "강재윤"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    }
+   ]
+  },
+  "3-6": {
+   "월": [
+    {
+     "subject": "창체"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "이상봉"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "강재윤"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "김일동"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    }
+   ],
+   "화": [
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "subject": "스포츠생활",
+     "teacher": "송재원"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    },
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "강재윤"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "block": "E"
+    }
+   ],
+   "수": [
+    {
+     "subject": "운동"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "황광선"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "subject": "동아리"
+    },
+    {
+     "subject": "동아리"
+    }
+   ],
+   "목": [
+    {
+     "subject": "한국사",
+     "teacher": "오재수"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "민수경"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "장정원"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "김민지"
+    },
+    {
+     "subject": "심화영어II",
+     "teacher": "이가영"
+    },
+    {
+     "block": "E"
+    }
+   ],
+   "금": [
+    {
+     "subject": "학급활동"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "윤준민"
+    },
+    {
+     "subject": "심화국어",
+     "teacher": "강재윤"
+    },
+    {
+     "subject": "논리학",
+     "teacher": "장정원"
+    },
+    {
+     "block": "D"
+    },
+    {
+     "block": "E"
+    },
+    {
+     "subject": "통합수학II",
+     "teacher": "전상호"
+    }
+   ]
+  }
+ }
+}

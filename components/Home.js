@@ -1,0 +1,95 @@
+"use client";
+import { useEffect, useState } from "react";
+import { useRanking } from "./Ranking";
+import { classStatus, hasTimetable, hms, hm, kst, mealForNow, mealNote, mealsOn } from "@/lib/school";
+import useChoices from "./useChoices";
+
+export function useGoal() {
+  const [goal, setGoal] = useState(180);
+  useEffect(() => { const g = Number(localStorage.getItem("hhub_goal")); if (g) setGoal(g); }, []);
+  const save = (m) => { setGoal(m); localStorage.setItem("hhub_goal", String(m)); };
+  return [goal, save];
+}
+
+export default function Home({ me, now, running, elapsed, start, stop, rankKey, go }) {
+  const [goal] = useGoal();
+  const total = me.today + elapsed; // 오늘 기록 + 지금 재는 중인 시간
+  const [choices] = useChoices(me.user);
+  const { current, next } = classStatus(me.user, now, choices);
+  const mealType = mealForNow(now);
+  const meal = mealsOn(kst(now).date)?.[mealType];
+  const note = mealNote(kst(now).date);
+  const rank = useRanking("day", rankKey);
+  const pct = Math.min(100, (total / 60 / goal) * 100);
+
+  return (
+    <div className="page">
+      <div className="row between">
+        <div>
+          <div className="title" style={{ fontSize: 34 }}>H-Hub</div>
+          <div className="subtitle" style={{ fontSize: 17, color: "#64748b" }}>안녕, {me.user.name} 👋</div>
+        </div>
+        <button className="avatar" onClick={() => go("my")}>{me.user.name[0]}</button>
+      </div>
+
+      <div className="study-card">
+        <div className="study-label">
+          <span className={`dot${running ? " live" : ""}`} />
+          {running ? (running.target ? "타이머로 공부 중" : "공부 중") : "오늘 공부"}
+        </div>
+        <div className="study-time">{hms(total)}</div>
+        {running ? (
+          <button className="study-btn stop" onClick={() => stop()}>공부 종료</button>
+        ) : (
+          <button className="study-btn" onClick={() => start()}>공부 시작</button>
+        )}
+        <div className="goal">
+          오늘 목표 {hm(goal * 60)} · {Math.floor(pct)}%
+          <div className="goal-bar"><div style={{ width: `${pct}%` }} /></div>
+        </div>
+      </div>
+
+      <div className="card" style={{ marginTop: 18, cursor: "pointer" }} onClick={() => go("meal")}>
+        <div className="row between">
+          <div className="card-label"><span className="icon-chip" style={{ background: "#fef3c7" }}>🍱</span>오늘 {mealType}</div>
+          <span className="muted">›</span>
+        </div>
+        {meal ? (
+          <>
+            <ul className="bullet-list">{meal.menu.slice(0, 3).map((m) => <li key={m}>{m}</li>)}</ul>
+            {meal.menu.length > 3 && <div className="more">외 {meal.menu.length - 3}개 더보기</div>}
+          </>
+        ) : <div className="muted" style={{ marginTop: 14 }}>{note || `오늘 ${mealType} 정보가 없어요`}</div>}
+      </div>
+
+      <div className="grid2">
+        <div className="card" style={{ cursor: "pointer" }} onClick={() => go("table")}>
+          <div className="card-label"><span className="icon-chip" style={{ background: "#eff6ff" }}>{(current || next)?.icon || "📚"}</span>{current ? "지금" : "다음 일정"}</div>
+          {(current || next) ? (
+            <>
+              <div className="big-subject" style={{ fontSize: (current || next).subject.length > 7 ? 18 : 22 }}>{(current || next).subject}</div>
+              <div className="muted" style={{ marginTop: 6, fontSize: 16 }}>{(current || next).start} ~ {(current || next).end}</div>
+              <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>{(current || next).room}</div>
+            </>
+          ) : (
+            <div className="muted" style={{ marginTop: 16, fontSize: 15 }}>
+              {hasTimetable(me.user) ? "오늘 일정 끝! 🎉" : "시간표 준비 중"}
+            </div>
+          )}
+        </div>
+        <div className="card" style={{ cursor: "pointer" }} onClick={() => go("timer")}>
+          <div className="card-label"><span className="icon-chip" style={{ background: "#fef9c3" }}>🏆</span>학년 TOP3</div>
+          <ol className="top3">
+            {(rank?.rows || []).slice(0, 3).map((r) => (
+              <li key={r.rank}>
+                <b style={{ color: ["#f59e0b", "#94a3b8", "#b45309"][r.rank - 1] }}>{r.rank}</b>
+                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.name}</span>
+              </li>
+            ))}
+            {rank && rank.rows.length === 0 && <li className="muted" style={{ fontSize: 14 }}>아직 기록 없음</li>}
+          </ol>
+        </div>
+      </div>
+    </div>
+  );
+}
