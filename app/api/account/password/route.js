@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { store } from "@/lib/store";
-import { currentUser, checkPin, hashPin, createSession } from "@/lib/auth";
+import { currentUser, checkPin, hashPin, createSession, forgetUser } from "@/lib/auth";
 
 // 비밀번호 변경: 다른 기기의 로그인은 모두 풀린다
 export async function POST(req) {
@@ -12,7 +12,7 @@ export async function POST(req) {
   if (!checkPin(String(current), String(saved.pin))) {
     return NextResponse.json({ error: "지금 비밀번호가 맞지 않아요." }, { status: 401 });
   }
-  await store.hset(`user:${user.id}`, { pin: hashPin(String(next)), since: Date.now() });
+  await store.hset(`user:${user.id}`, { pin: hashPin(String(next)), since: Date.now() }); forgetUser(user.id);
   await new Promise((r) => setTimeout(r, 5)); // 새 로그인이 since보다 늦게 만들어지도록
   await createSession(user.id);
   return NextResponse.json({ ok: true });

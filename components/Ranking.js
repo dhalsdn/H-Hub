@@ -8,7 +8,7 @@ export function useRanking(period, refreshKey, mode = "person") {
   useVisiblePoll((alive) => {
     fetch(`/api/ranking?period=${period}${mode === "class" ? "&mode=class" : ""}`, { cache: "no-store" })
       .then((r) => r.json()).then((d) => alive() && setData(d)).catch(() => {});
-  }, 60000, [period, refreshKey, mode]); // 1분마다, 화면을 볼 때만
+  }, 120000, [period, refreshKey, mode]); // 2분마다, 화면을 볼 때만
   return data;
 }
 

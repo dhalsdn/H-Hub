@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { currentUser } from "@/lib/auth";
+import { currentUser, getUserHash } from "@/lib/auth";
 import { store } from "@/lib/store";
 import { dateKey } from "@/lib/time";
 import { getRunning, todaySeconds, weekSeconds, streak, myRank, rememberName } from "@/lib/study";
@@ -17,7 +17,7 @@ export async function GET() {
   if (!user) return NextResponse.json({ user: null });
   const [running, today, week, days, rank, info, cheersToday, board] = await Promise.all([
     getRunning(user.id), todaySeconds(user.id, user.grade), weekSeconds(user.id, user.grade),
-    streak(user.id), myRank(user.id, user.grade), store.hgetall(`user:${user.id}`),
+    streak(user.id), myRank(user.id, user.grade), getUserHash(user.id, true),
     store.get(`cheersday:${user.id}:${dateKey()}`), getBoard(),
     rememberName(user.id, user.grade, user.name),
   ]);

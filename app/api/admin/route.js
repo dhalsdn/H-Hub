@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { store } from "@/lib/store";
-import { currentUser, parseStudentId } from "@/lib/auth";
+import { currentUser, parseStudentId, forgetUser } from "@/lib/auth";
 import { dateKey, weekKey } from "@/lib/time";
 import { setNotice, addEvent, removeEvent, getBoard } from "@/lib/board";
 import { clearRankCache } from "@/lib/study";
@@ -37,12 +37,12 @@ export async function POST(req) {
   }
   if (action === "reset") {
     // 비밀번호만 지운다. 기록·이름은 그대로, 기존 로그인은 모두 풀림. 다음 로그인 때 새 비밀번호를 정한다.
-    await store.hset(`user:${sid}`, { pin: "", since: Date.now() });
+    await store.hset(`user:${sid}`, { pin: "", since: Date.now() }); forgetUser(sid);
     return NextResponse.json({ ok: true, message: `${user.name}(${sid}) 비밀번호를 초기화했어요. 본인이 다음에 로그인할 때 입력하는 번호가 새 비밀번호가 돼요.` });
   }
   if (action === "delete") {
     // 계정과 이번 주 기록까지 삭제 (남의 학번으로 가입한 경우 등)
-    await store.del(`user:${sid}`);
+    await store.del(`user:${sid}`); forgetUser(sid);
     await store.del(`running:${sid}`);
     await store.del(`total:${sid}`);
     await store.del(`days:${sid}`);
