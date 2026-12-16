@@ -390,3 +390,28 @@ input { font: inherit; }
   [data-theme="dark"] .wk-cell.now .wk-sub, [data-theme="dark"] .wk-cell.unchosen .wk-sub { color: #e9d5ff; }
   [data-theme="dark"] .wk-extra { background: #172033; }
 }
+
+/* 앱 안 음악 플레이어 (탭을 옮겨도 계속 재생) */
+.song { cursor: pointer; }
+.song-hint { font-size: 12px; color: var(--faint); margin-top: 10px; }
+.player { position: fixed; right: max(12px, calc(50% - 240px + 12px)); bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 15;
+  width: 300px; background: var(--card, #fff); border-radius: 18px; box-shadow: 0 12px 32px rgba(15, 23, 42, .25); overflow: hidden; border: 1px solid var(--line); }
+.player-bar { display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 14px; }
+.player-note { font-size: 18px; }
+.player-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.player-info b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player-info span { font-size: 12px; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player-bar button { width: 30px; height: 30px; border-radius: 10px; background: var(--bg); color: var(--sub); flex: none; }
+/* 작게 하면 영상을 작은 창으로 (유튜브 규칙상 플레이어는 보이게 둔다) */
+.player-video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.player:not(.big) { display: flex; align-items: center; }
+.player:not(.big) .player-video { width: 128px; flex: none; order: -1; }
+.player:not(.big) .player-bar { flex: 1; min-width: 0; }
+.player:not(.big) .player-note { display: none; }
+.player-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player-yt { display: block; font-size: 11px; color: var(--faint); text-align: center; padding: 6px; text-decoration: none; }
+.player:not(.big) .player-yt { display: none; }
+@media (max-width: 420px) { .player { left: 12px; right: 12px; width: auto; } }
+@media (min-width: 900px) and (min-height: 600px) and (orientation: landscape) {
+  .player { right: 24px; bottom: 24px; width: 360px; }
+}

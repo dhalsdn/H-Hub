@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { postJSON } from "./hooks";
+import { playSong } from "./Player";
 
 // 홈: 오늘의 노래 카드 + 신청곡 보내기
 export function SongCard({ song, toast }) {
@@ -19,17 +20,21 @@ export function SongCard({ song, toast }) {
         <button className="link-btn" onClick={() => setOpen(!open)}>{open ? "닫기" : "노래 신청"}</button>
       </div>
       {song ? (
-        <a className="song" href={song.link} target="_blank" rel="noopener noreferrer">
-          {song.yt
-            ? <img className="song-thumb" src={`https://i.ytimg.com/vi/${song.yt}/mqdefault.jpg`} alt="" loading="lazy" />
-            : <div className="song-thumb song-thumb-empty">🎧</div>}
-          <div className="song-info">
-            <div className="song-title">{song.title}</div>
-            <div className="song-artist">{song.artist}</div>
-            {song.by && <div className="song-by">{song.by.grade}학년 {song.by.cls}반 친구의 신청곡</div>}
+        <>
+          <div className="song" role="button" tabIndex={0}
+            onClick={() => song.yt ? playSong(song) : window.open(song.link, "_blank", "noopener")}>
+            {song.yt
+              ? <img className="song-thumb" src={`https://i.ytimg.com/vi/${song.yt}/mqdefault.jpg`} alt="" loading="lazy" />
+              : <div className="song-thumb song-thumb-empty">🎧</div>}
+            <div className="song-info">
+              <div className="song-title">{song.title}</div>
+              <div className="song-artist">{song.artist}</div>
+              {song.by && <div className="song-by">{song.by.grade}학년 {song.by.cls}반 친구의 신청곡</div>}
+            </div>
+            <span className="song-play">▶</span>
           </div>
-          <span className="song-play">▶</span>
-        </a>
+          <div className="song-hint">{song.yt ? "누르면 H-Hub 안에서 바로 재생돼요 · 다른 탭으로 가도 계속 나와요" : "이 곡은 링크가 없어서 유튜브 검색으로 연결돼요"}</div>
+        </>
       ) : <div className="muted" style={{ marginTop: 12 }}>아직 노래가 없어요</div>}
       {open && (
         <div className="panel" style={{ marginTop: 12 }}>
@@ -87,7 +92,8 @@ export function SongAdmin({ reload }) {
       <div className="song-list">
         {data.songs.map((s) => (
           <div key={s.id} className="song-row">
-            <div className="ellipsis" style={{ flex: 1 }}>{data.pinned === s.id && "📌 "}<b>{s.title}</b> · {s.artist}</div>
+            <div className="ellipsis" style={{ flex: 1 }}>{data.pinned === s.id && "📌 "}<b>{s.title}</b> · {s.artist} {s.yt ? "🔗" : <span className="muted" style={{ fontSize: 12 }}>(링크 없음)</span>}</div>
+            <button className="mini-btn gray" onClick={() => { const url = prompt(`"${s.title}" 유튜브 링크`, s.yt ? `https://youtu.be/${s.yt}` : ""); if (url !== null) run({ action: "songLink", songId: s.id, url }); }}>링크</button>
             <button className="mini-btn" onClick={() => run({ action: "songPin", songId: data.pinned === s.id ? null : s.id })}>{data.pinned === s.id ? "고정 해제" : "오늘 곡"}</button>
             <button className="x-btn" aria-label="노래 삭제" onClick={() => confirm(`"${s.title}"을(를) 목록에서 지울까요?`) && run({ action: "songRemove", songId: s.id })}>✕</button>
           </div>

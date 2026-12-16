@@ -8,6 +8,7 @@ import Timetable from "@/components/Timetable";
 import MyPage from "@/components/MyPage";
 import Nav from "@/components/Nav";
 import { initChoices } from "@/components/useChoices";
+import MiniPlayer from "@/components/Player";
 
 const MAX_SESSION_SEC = 6 * 60 * 60;
 const CHECK_EVERY = 90 * 60 * 1000; // 90분마다 "공부 중인가요?" 확인
@@ -99,6 +100,7 @@ export default function App() {
       {tab === "meal" && <Meal now={now} />}
       {tab === "table" && <Timetable me={me} now={now} go={setTab} />}
       {tab === "my" && <MyPage me={me} reload={load} toast={showToast} onLogout={async () => { await fetch("/api/logout", { method: "POST" }); setMe(null); setTab("home"); }} />}
+      <MiniPlayer />
       <Nav tab={tab} setTab={setTab} />
       {toast && <div className="toast">{toast}</div>}
       {needCheck && (

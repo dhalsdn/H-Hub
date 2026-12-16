@@ -1,0 +1,141 @@
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3123
+   - Network:      http://192.0.2.2:3123
+
+ ✓ Starting...
+ ✓ Ready in 1032ms
+ ○ Compiling / ...
+ ✓ Compiled / in 885ms (599 modules)
+ GET / 200 in 1175ms
+ ✓ Compiled /api/me in 227ms (637 modules)
+ GET /api/me 200 in 341ms
+ ✓ Compiled /api/login in 99ms (639 modules)
+ POST /api/login 400 in 148ms
+ POST /api/login 200 in 49ms
+ GET /api/me 200 in 14ms
+ ✓ Compiled /api/ranking in 207ms (646 modules)
+ GET /api/ranking?period=day 200 in 245ms
+ GET /api/ranking?period=day 200 in 247ms
+ GET /api/meals?month=2026-12 200 in 258ms
+ GET / 200 in 372ms
+ GET /api/me 200 in 14ms
+ POST /api/login 400 in 11ms
+ POST /api/login 200 in 46ms
+ GET /api/me 200 in 10ms
+ GET /api/meals?month=2026-12 200 in 22ms
+ GET /api/ranking?period=day 200 in 26ms
+ GET /api/ranking?period=day 200 in 26ms
+ GET / 200 in 50ms
+ GET /api/me 200 in 13ms
+ POST /api/login 400 in 8ms
+ POST /api/login 200 in 39ms
+ GET /api/me 200 in 7ms
+ GET /api/meals?month=2026-12 200 in 14ms
+ GET /api/ranking?period=day 200 in 20ms
+ GET /api/ranking?period=day 200 in 19ms
+ ✓ Compiled /api/study/start in 295ms (648 modules)
+ POST /api/study/start 200 in 299ms
+ POST /api/study/start 200 in 282ms
+ POST /api/study/start 200 in 349ms
+ ✓ Compiled /api/study/stop in 154ms (650 modules)
+ POST /api/study/stop 200 in 156ms
+ POST /api/study/stop 200 in 198ms
+ GET /api/me 200 in 36ms
+ GET /api/me 200 in 48ms
+ GET /api/ranking?period=day 200 in 27ms
+ GET /api/ranking?period=day 200 in 24ms
+ POST /api/study/stop 200 in 8ms
+ GET /api/me 200 in 7ms
+ GET /api/ranking?period=day 200 in 7ms
+ GET /api/ranking?period=day 200 in 16ms
+ GET /api/ranking?period=day 200 in 25ms
+ ✓ Compiled /api/cheer in 216ms (652 modules)
+ POST /api/cheer 200 in 257ms
+ GET /api/ranking?period=day&mode=class 200 in 15ms
+ GET / 200 in 150ms
+ GET /api/me 200 in 19ms
+ GET /api/meals?month=2026-12 200 in 19ms
+ GET /api/ranking?period=day 200 in 25ms
+ GET /api/ranking?period=day 200 in 25ms
+ GET / 200 in 44ms
+ GET /api/me 200 in 15ms
+ GET /api/meals?month=2026-12 200 in 21ms
+ GET /api/ranking?period=day 200 in 30ms
+ GET /api/ranking?period=day 200 in 29ms
+ ✓ Compiled /api/history in 179ms (648 modules)
+ GET /api/history 200 in 230ms
+ GET /api/history 200 in 231ms
+ ✓ Compiled /api/ddays in 174ms (650 modules)
+ POST /api/ddays 200 in 231ms
+ GET /api/me 200 in 13ms
+ ✓ Compiled /api/admin in 187ms (652 modules)
+ POST /api/admin 200 in 223ms
+ GET /api/me 200 in 11ms
+ POST /api/admin 200 in 14ms
+ GET /api/me 200 in 11ms
+ GET /api/ranking?period=day 200 in 14ms
+ GET /api/ranking?period=day 200 in 25ms
+ GET / 200 in 103ms
+ GET /api/me 200 in 15ms
+ GET /api/meals?month=2026-12 200 in 23ms
+ GET /api/ranking?period=day 200 in 32ms
+ GET /api/ranking?period=day 200 in 34ms
+ GET / 200 in 42ms
+ GET /api/me 200 in 10ms
+ GET /api/meals?month=2026-12 200 in 25ms
+ GET /api/ranking?period=day 200 in 30ms
+ GET /api/ranking?period=day 200 in 30ms
+ ✓ Compiled /api/meal-like in 172ms (654 modules)
+ GET /api/meal-like?date=2026-12-16 200 in 293ms
+ GET /api/meal-like?date=2026-12-16 200 in 295ms
+ GET /api/meal-like?date=2026-12-15 200 in 7ms
+ GET /api/meal-like?date=2026-12-14 200 in 11ms
+ POST /api/meal-like 200 in 9ms
+ GET /api/meal-like?date=2026-12-16 200 in 11ms
+ GET /api/meal-like?date=2026-12-16 200 in 17ms
+ GET /api/meal-like?date=2026-12-15 200 in 10ms
+ GET /api/meal-like?date=2026-12-14 200 in 10ms
+ POST /api/meal-like 200 in 9ms
+ GET /api/meal-like?date=2026-12-16 200 in 14ms
+ GET /api/meal-like?date=2026-12-16 200 in 19ms
+ GET /api/meal-like?date=2026-12-15 200 in 8ms
+ GET /api/meal-like?date=2026-12-14 200 in 10ms
+ POST /api/meal-like 200 in 11ms
+ GET / 200 in 82ms
+ GET /api/me 200 in 24ms
+ GET /api/meals?month=2026-12 200 in 21ms
+ GET /api/ranking?period=day 200 in 30ms
+ GET /api/ranking?period=day 200 in 31ms
+ GET /api/meal-like?date=2026-12-16 200 in 10ms
+ GET /api/meal-like?date=2026-12-16 200 in 17ms
+ GET /api/meal-like?date=2026-12-15 200 in 10ms
+ GET /api/meal-like?date=2026-12-14 200 in 11ms
+ POST /api/meal-like 200 in 18ms
+ GET / 200 in 41ms
+ GET /api/me 200 in 12ms
+ GET /api/meals?month=2026-12 200 in 29ms
+ GET /api/ranking?period=day 200 in 35ms
+ GET /api/ranking?period=day 200 in 36ms
+ GET /api/meal-like?date=2026-12-16 200 in 13ms
+ GET /api/meal-like?date=2026-12-16 200 in 16ms
+ GET /api/meal-like?date=2026-12-15 200 in 10ms
+ GET /api/meal-like?date=2026-12-14 200 in 9ms
+ GET /api/history 200 in 16ms
+ GET /api/history 200 in 26ms
+ GET /api/ranking?period=day 200 in 10ms
+ GET /api/ranking?period=day 200 in 17ms
+ GET / 200 in 33ms
+ GET /api/me 200 in 17ms
+ GET /api/meals?month=2026-12 200 in 12ms
+ GET /api/ranking?period=day 200 in 22ms
+ GET /api/ranking?period=day 200 in 22ms
+ GET / 200 in 28ms
+ GET /api/me 200 in 32ms
+ ✓ Compiled /api/login in 223ms (420 modules)
+ POST /api/login 400 in 255ms
+ POST /api/login 200 in 41ms
+ GET /api/me 200 in 10ms
+ GET /api/meals?month=2026-12 200 in 12ms
+ GET /api/ranking?period=day 200 in 20ms
+ GET /api/ranking?period=day 200 in 21ms
+[?25h

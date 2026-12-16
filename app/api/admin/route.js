@@ -3,7 +3,7 @@ import { store } from "@/lib/store";
 import { currentUser, parseStudentId, forgetUser } from "@/lib/auth";
 import { dateKey, weekKey } from "@/lib/time";
 import { setNotice, addEvent, removeEvent, getBoard, clearBoardCache } from "@/lib/board";
-import { addSong, removeSong, pinSong, getSongs, getPins, getRequests, approveRequest, rejectRequest } from "@/lib/songs";
+import { addSong, removeSong, setSongLink, pinSong, getSongs, getPins, getRequests, approveRequest, rejectRequest } from "@/lib/songs";
 import { clearRankCache } from "@/lib/study";
 
 // 관리자 기능: 학번 조회 / 비밀번호 초기화 / 계정 삭제
@@ -17,6 +17,7 @@ export async function POST(req) {
   if (String(action).startsWith("song")) {
     let r = { ok: true };
     if (action === "songAdd") r = await addSong(body);
+    else if (action === "songLink") r = await setSongLink(String(body.songId || ""), body.url);
     else if (action === "songRemove") await removeSong(String(body.songId || ""));
     else if (action === "songPin") await pinSong(dateKey(), body.songId ? String(body.songId) : null);
     else if (action === "songApprove") r = await approveRequest(String(body.songId || ""));
@@ -25,7 +26,7 @@ export async function POST(req) {
     if (r.error) return NextResponse.json({ error: r.error }, { status: 400 });
     clearBoardCache();
     const [songs, pins, requests] = await Promise.all([getSongs(), getPins(), getRequests()]);
-    const messages = { songAdd: "노래를 추가했어요.", songRemove: "노래를 지웠어요.", songPin: "오늘의 노래를 바꿨어요.", songApprove: "신청곡을 목록에 넣었어요.", songReject: "신청곡을 거절했어요." };
+    const messages = { songAdd: "노래를 추가했어요.", songRemove: "노래를 지웠어요.", songPin: "오늘의 노래를 바꿨어요.", songApprove: "신청곡을 목록에 넣었어요.", songReject: "신청곡을 거절했어요.", songLink: "링크를 저장했어요." };
     return NextResponse.json({ ok: true, message: messages[action] || null, songs, pinned: pins[dateKey()] || null, requests, board: await getBoard() });
   }
 
