@@ -5,6 +5,7 @@ import { classStatus, ddayFor, formatDateKo, hasTimetable, hms, hm, kst, mealNot
 import useChoices from "./useChoices";
 import SubjectPicker from "./SubjectPicker";
 import { useMonthMeals, useSubject } from "./hooks";
+import { SongCard } from "./Song";
 
 export function useGoal() {
   const [goal, setGoal] = useState(180);
@@ -13,7 +14,7 @@ export function useGoal() {
   return [goal, save];
 }
 
-export default function Home({ me, now, running, elapsed, start, stop, rankKey, go }) {
+export default function Home({ me, now, running, elapsed, start, stop, rankKey, go, toast }) {
   const [goal] = useGoal();
   const total = me.today + elapsed; // 오늘 기록 + 지금 재는 중인 시간
   const [choices] = useChoices();
@@ -140,6 +141,8 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
           </ol>
         </div>
       </div>
+
+      <SongCard song={me.board?.song} toast={toast} />
 
       {events.length > 0 && (
         <div className="card" style={{ marginTop: 14 }}>

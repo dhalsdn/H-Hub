@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { SongAdmin } from "./Song";
 
 async function post(url, body) {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -93,6 +94,7 @@ export function AdminPanel({ board, reload }) {
         🛠 관리자 <span className="muted">{open ? "▴" : "▾"}</span>
       </button>
       {open && <BoardAdmin board={board} reload={reload} />}
+      {open && <SongAdmin reload={reload} />}
       {open && (
         <div className="panel">
           <b>👤 계정 관리</b>

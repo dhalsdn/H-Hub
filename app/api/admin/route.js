@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { store } from "@/lib/store";
 import { currentUser, parseStudentId, forgetUser } from "@/lib/auth";
 import { dateKey, weekKey } from "@/lib/time";
-import { setNotice, addEvent, removeEvent, getBoard } from "@/lib/board";
+import { setNotice, addEvent, removeEvent, getBoard, clearBoardCache } from "@/lib/board";
+import { addSong, removeSong, pinSong, getSongs, getPins, getRequests, approveRequest, rejectRequest } from "@/lib/songs";
 import { clearRankCache } from "@/lib/study";
 
 // 관리자 기능: 학번 조회 / 비밀번호 초기화 / 계정 삭제
@@ -11,6 +12,22 @@ export async function POST(req) {
   if (!me?.admin) return NextResponse.json({ error: "관리자만 쓸 수 있어요." }, { status: 403 });
   const body = await req.json().catch(() => ({}));
   const { action, id = "" } = body;
+
+  // 오늘의 노래
+  if (String(action).startsWith("song")) {
+    let r = { ok: true };
+    if (action === "songAdd") r = await addSong(body);
+    else if (action === "songRemove") await removeSong(String(body.songId || ""));
+    else if (action === "songPin") await pinSong(dateKey(), body.songId ? String(body.songId) : null);
+    else if (action === "songApprove") r = await approveRequest(String(body.songId || ""));
+    else if (action === "songReject") r = await rejectRequest(String(body.songId || ""));
+    else if (action !== "songList") return NextResponse.json({ error: "알 수 없는 요청이에요." }, { status: 400 });
+    if (r.error) return NextResponse.json({ error: r.error }, { status: 400 });
+    clearBoardCache();
+    const [songs, pins, requests] = await Promise.all([getSongs(), getPins(), getRequests()]);
+    const messages = { songAdd: "노래를 추가했어요.", songRemove: "노래를 지웠어요.", songPin: "오늘의 노래를 바꿨어요.", songApprove: "신청곡을 목록에 넣었어요.", songReject: "신청곡을 거절했어요." };
+    return NextResponse.json({ ok: true, message: messages[action] || null, songs, pinned: pins[dateKey()] || null, requests, board: await getBoard() });
+  }
 
   // 공지·학사일정 (학번 필요 없음)
   if (action === "notice") {
