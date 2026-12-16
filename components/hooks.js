@@ -66,3 +66,17 @@ export async function postJSON(url, body) {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   return res.json().catch(() => ({}));
 }
+
+// 아이패드 같은 큰 화면을 가로로 들었을 때 = "wide" (globals.css의 같은 조건과 맞춤)
+export const WIDE_QUERY = "(min-width: 900px) and (min-height: 600px) and (orientation: landscape)";
+export function useWide() {
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(WIDE_QUERY);
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return wide;
+}

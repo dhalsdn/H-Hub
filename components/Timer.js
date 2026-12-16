@@ -31,6 +31,8 @@ export default function Timer({ running, elapsed, start, stop, rankKey, toast })
 
   return (
     <div className="page">
+      <div className="timer-cols">
+      <div className="timer-main">
       <div className="title">타이머</div>
       <div className="subtitle">집중 시간을 설정하세요</div>
 
@@ -71,8 +73,12 @@ export default function Timer({ running, elapsed, start, stop, rankKey, toast })
         <button className="primary" onClick={() => start(minutes * 60, subject)}>시작</button>
       )}
 
+      </div>
+      <div className="timer-rank">
       <div className="divider" />
       <Ranking refreshKey={rankKey} toast={toast} />
+      </div>
+      </div>
     </div>
   );
 }

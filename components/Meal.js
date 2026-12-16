@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { MEAL_TYPES, formatDateKo, kst, mealNote, mealsOn, mealTarget, shiftDate } from "@/lib/school";
-import { postJSON, useMonthMeals } from "./hooks";
+import { postJSON, useMonthMeals, useWide } from "./hooks";
 
 const ALLERGY = ["", "난류", "우유", "메밀", "땅콩", "대두", "밀", "고등어", "게", "새우", "돼지고기", "복숭아", "토마토", "아황산류", "호두", "닭고기", "쇠고기", "오징어", "조개류", "잣"];
 
@@ -36,7 +36,38 @@ export default function Meal({ now }) {
   const isToday = date === kst(now).date;
   const note = mealNote(date, month);
   const [likes, toggle] = useLikes(date);
-  const best = meal ? Math.max(0, ...meal.menu.map((m) => likes.counts[`${type}|${m}`] || 0)) : 0;
+  const wide = useWide(); // 아이패드 가로: 조식·중식·석식을 나란히
+
+  // 한 끼 메뉴 목록
+  const menuList = (t, m) => {
+    const best = Math.max(0, ...m.menu.map((x) => likes.counts[`${t}|${x}`] || 0));
+    return (
+      <ul className="menu-list">
+        {m.menu.map((name, i) => {
+          const field = `${t}|${name}`;
+          const n = likes.counts[field] || 0;
+          const mine = likes.mine.includes(field);
+          const al = m.allergy?.[i] || [];
+          const key = `${t}${i}`;
+          return (
+            <li key={i}>
+              <span className="num">{i + 1}</span>
+              <div className="menu-name" onClick={() => al.length && setOpenAllergy(openAllergy === key ? null : key)}>
+                {name}
+                {n >= 3 && n === best && <span className="hot">인기</span>}
+                {al.length > 0 && <span className="al-dot" title="알레르기 정보">ⓘ</span>}
+                {openAllergy === key && <div className="al-info">{al.map((a) => ALLERGY[a] || a).join(", ")}</div>}
+              </div>
+              <button className={`like${mine ? " on" : ""}`} onClick={() => toggle(t, name)} aria-label={`${name} 좋아요`}>
+                👍{n > 0 && <span>{n}</span>}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  };
+  const emptyText = (t) => note || (day ? `${t} 정보가 없어요` : month?.source === "error" ? `급식을 불러오지 못했어요 (${month.error})` : month ? "이 날은 급식 정보가 없어요" : "불러오는 중…");
 
   return (
     <div className="page">
@@ -48,43 +79,39 @@ export default function Meal({ now }) {
         {!isToday && <button style={{ width: "auto", padding: "0 10px", fontSize: 13, color: "#2563eb" }} onClick={() => setDate(kst(now).date)}>오늘</button>}
       </div>
 
-      <div className="seg" style={{ marginTop: 22 }}>
-        {MEAL_TYPES.map((t) => (
-          <button key={t} className={type === t ? "on" : ""} onClick={() => setType(t)}>{t}</button>
-        ))}
-      </div>
-
-      {meal ? (
+      {wide ? (
         <>
-          {meal.kcal ? <div className="kcal">🔥 {meal.kcal} kcal</div> : <div style={{ height: 20 }} />}
-          {note && <div className="note">{note}</div>}
-          <ul className="menu-list">
-            {meal.menu.map((m, i) => {
-              const field = `${type}|${m}`;
-              const n = likes.counts[field] || 0;
-              const mine = likes.mine.includes(field);
-              const al = meal.allergy?.[i] || [];
-              return (
-                <li key={i}>
-                  <span className="num">{i + 1}</span>
-                  <div className="menu-name" onClick={() => al.length && setOpenAllergy(openAllergy === i ? null : i)}>
-                    {m}
-                    {n >= 3 && n === best && <span className="hot">인기</span>}
-                    {al.length > 0 && <span className="al-dot" title="알레르기 정보">ⓘ</span>}
-                    {openAllergy === i && <div className="al-info">{al.map((a) => ALLERGY[a] || a).join(", ")}</div>}
+          {note && day && <div className="note" style={{ marginTop: 20 }}>{note}</div>}
+          {day ? (
+            <div className="meal-cols">
+              {MEAL_TYPES.map((t) => (
+                <div key={t} className="meal-col">
+                  <div className="meal-col-head">
+                    <b>{t}</b>{day[t]?.kcal ? <span className="kcal small">🔥 {day[t].kcal} kcal</span> : null}
                   </div>
-                  <button className={`like${mine ? " on" : ""}`} onClick={() => toggle(type, m)} aria-label={`${m} 좋아요`}>
-                    👍{n > 0 && <span>{n}</span>}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+                  {day[t] ? menuList(t, day[t]) : <div className="empty">{t} 없음</div>}
+                </div>
+              ))}
+            </div>
+          ) : <div className="empty" style={{ marginTop: 30 }}>{emptyText(type)}</div>}
         </>
       ) : (
-        <div className="empty" style={{ marginTop: 30 }}>
-          {note || (day ? `${type} 정보가 없어요` : month?.source === "error" ? `급식을 불러오지 못했어요 (${month.error})` : month ? "이 날은 급식 정보가 없어요" : "불러오는 중…")}
-        </div>
+        <>
+          <div className="seg" style={{ marginTop: 22 }}>
+            {MEAL_TYPES.map((t) => (
+              <button key={t} className={type === t ? "on" : ""} onClick={() => setType(t)}>{t}</button>
+            ))}
+          </div>
+          {meal ? (
+            <>
+              {meal.kcal ? <div className="kcal">🔥 {meal.kcal} kcal</div> : <div style={{ height: 20 }} />}
+              {note && <div className="note">{note}</div>}
+              {menuList(type, meal)}
+            </>
+          ) : (
+            <div className="empty" style={{ marginTop: 30 }}>{emptyText(type)}</div>
+          )}
+        </>
       )}
 
       <div className="warn"><span>⚠️</span>알레르기 정보는 학교 공식 홈페이지를 통해 확인하시기 바랍니다.{meal?.allergy ? " 메뉴를 누르면 알레르기 성분이 보여요." : ""}</div>

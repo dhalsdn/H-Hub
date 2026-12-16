@@ -13,6 +13,7 @@ const tabs = [["home", "홈"], ["timer", "타이머"], ["meal", "급식"], ["tab
 export default function Nav({ tab, setTab }) {
   return (
     <nav className="nav">
+      <div className="nav-brand">H-Hub</div>
       {tabs.map(([k, label]) => (
         <button key={k} className={tab === k ? "on" : ""} onClick={() => { setTab(k); window.scrollTo(0, 0); }}>
           <span className="ic">{icons[k]}</span>{label}

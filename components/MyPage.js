@@ -77,6 +77,8 @@ export default function MyPage({ me, onLogout, reload, toast }) {
     <div className="page">
       <div className="title">마이페이지</div>
 
+      <div className="my-cols">
+      <div className="col">
       <div className="card" style={{ marginTop: 22 }}>
         <div className="row gap">
           <div className="avatar" style={{ width: 64, height: 64, borderRadius: 18, fontSize: 26 }}>{u.name[0]}</div>
@@ -104,6 +106,9 @@ export default function MyPage({ me, onLogout, reload, toast }) {
 
       <div className="section-title" style={{ fontSize: 17, marginTop: 26 }}>내 기록</div>
       <Records refreshKey={me.today} />
+      </div>
+
+      <div className="col">
 
       <button className="menu-btn" style={{ marginTop: 20 }} onClick={() => setOpen(!open)}>
         공부 목표 <span className="muted">{hm(goal * 60)} {open ? "▴" : "▾"}</span>
@@ -141,6 +146,8 @@ export default function MyPage({ me, onLogout, reload, toast }) {
       <button className="menu-btn" style={{ color: "#dc2626" }} onClick={onLogout}>
         로그아웃 <span>→</span>
       </button>
+      </div>
+      </div>
     </div>
   );
 }

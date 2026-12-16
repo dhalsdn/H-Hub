@@ -4,7 +4,7 @@ import { useRanking } from "./Ranking";
 import { classStatus, ddayFor, formatDateKo, hasTimetable, hms, hm, kst, mealNote, mealsOn, mealTarget, personalDdays, yajaTarget } from "@/lib/school";
 import useChoices from "./useChoices";
 import SubjectPicker from "./SubjectPicker";
-import { useMonthMeals, useSubject } from "./hooks";
+import { useMonthMeals, useSubject, useWide } from "./hooks";
 import { SongCard } from "./Song";
 
 export function useGoal() {
@@ -35,6 +35,7 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
   const hideNotice = () => { localStorage.setItem("hhub_notice_seen", String(notice.at)); setHidden(String(notice.at)); };
   const rank = useRanking("day", rankKey);
   const pct = Math.min(100, (total / 60 / goal) * 100);
+  const wide = useWide(); // 아이패드 가로: 2단 배치
 
   return (
     <div className="page">
@@ -46,6 +47,8 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
         <button className="avatar" onClick={() => go("my")}>{me.user.name[0]}</button>
       </div>
 
+      <div className="home-cols">
+      <div className="col">
       {notice && hidden !== String(notice.at) && (
         <div className="notice">
           <span>📢</span>
@@ -99,6 +102,10 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
         </div>
         {me.cheers?.today > 0 && <div className="cheer-got">🔥 오늘 친구 {me.cheers.today}명이 응원했어요</div>}
       </div>
+      {wide && <SongCard song={me.board?.song} toast={toast} />}
+      </div>
+
+      <div className="col">
 
       <div className="card" style={{ marginTop: 18, cursor: "pointer" }} onClick={() => go("meal")}>
         <div className="row between">
@@ -142,7 +149,7 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
         </div>
       </div>
 
-      <SongCard song={me.board?.song} toast={toast} />
+      {!wide && <SongCard song={me.board?.song} toast={toast} />}
 
       {events.length > 0 && (
         <div className="card" style={{ marginTop: 14 }}>
@@ -161,6 +168,8 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
           </ul>
         </div>
       )}
+      </div>
+      </div>
     </div>
   );
 }
