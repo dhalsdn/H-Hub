@@ -4,6 +4,7 @@ import { sealId, openId } from "@/lib/token";
 import { getRoster } from "@/lib/study";
 import { getProfiles, avatarOf } from "@/lib/profile";
 import { room, post, remove, setPin, report, mute } from "@/lib/chat";
+import { safeImg } from "@/lib/chatimg";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ export async function GET(req) {
   const after = q.get("after");
   const [r, roster, profiles] = await Promise.all([room(grade), getRoster(grade), getProfiles(grade)]);
   const view = (m) => ({
-    id: m.id, at: m.at, text: m.t, admin: !!m.a, notice: !!m.n, mine: m.u === me.id,
+    id: m.id, at: m.at, text: m.t, ...(safeImg(m.img) ? { img: m.img, w: m.w || 0, h: m.h || 0 } : {}), admin: !!m.a, notice: !!m.n, mine: m.u === me.id,
     name: String(m.nm || roster[m.u] || "알 수 없음"), cls: Number(String(m.u).slice(1, 3)),
     token: m.u === me.id ? "me" : sealId(m.u), ...avatarOf(profiles, m.u),
     ...(me.admin && r.reports[m.id] ? { reports: r.reports[m.id] } : {}),

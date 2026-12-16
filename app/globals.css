@@ -485,3 +485,15 @@ input { font: inherit; }
 .msg-more { font-size: 16px; line-height: 1; color: var(--faint); padding: 2px 6px; border-radius: 8px; }
 .msg-more:hover { background: var(--bg); }
 .msg-menu button.danger { color: #dc2626; border-color: #fecaca; }
+
+/* 톡방 사진 */
+.bubble.has-photo { padding: 4px; overflow: hidden; }
+.msg-photo { display: block; max-width: 100%; object-fit: cover; border-radius: 12px; background: var(--line); cursor: zoom-in; -webkit-touch-callout: none; user-select: none; }
+.photo-cap { padding: 6px 8px 4px; }
+.photo-btn { width: 42px; height: 42px; flex: none; border-radius: 50%; font-size: 19px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; }
+.photo-btn:disabled { opacity: .6; }
+.photo-btn .spin { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: photospin .8s linear infinite; }
+@keyframes photospin { to { transform: rotate(360deg); } }
+.photo-viewer { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.88); display: grid; place-items: center; padding: 20px; cursor: zoom-out; }
+.photo-viewer img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+.photo-viewer button { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.15); color: #fff; font-size: 18px; }

@@ -4,6 +4,27 @@ import { postJSON, useVisiblePoll } from "./hooks";
 import { Avatar, openProfile } from "./Profile";
 
 const time = (ms) => new Date(ms + 9 * 3600000).toISOString().slice(11, 16);
+// 사진을 최대 1280px JPG로 줄인다. 다시 그리면서 위치정보(EXIF)도 같이 빠진다.
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+    for (const q of [0.82, 0.7, 0.55]) {
+      const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", q));
+      if (blob && blob.size <= 1.8 * 1024 * 1024) return { blob, w, h };
+    }
+    return null;
+  } finally { URL.revokeObjectURL(url); }
+}
+const photoBox = (m) => {
+  const W = 220, ratio = m.w && m.h ? m.h / m.w : 0.75;
+  return { width: W, height: Math.round(Math.min(320, Math.max(90, W * ratio))) };
+};
+
 const day = (ms) => { const d = new Date(ms + 9 * 3600000); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${"일월화수목금토"[d.getUTCDay()]}요일`; };
 
 export default function Chat({ me, toast }) {
@@ -16,6 +37,9 @@ export default function Chat({ me, toast }) {
   const [notice, setNotice] = useState(false);
   const [menu, setMenu] = useState(null); // 메뉴를 연 메시지 id
   const [rules, setRules] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [viewer, setViewer] = useState(null); // 크게 보는 사진 주소
+  const fileRef = useRef(null);
   const last = useRef(null);
   const nearBottom = useRef(true);
   const sending = useRef(false);
@@ -64,6 +88,21 @@ export default function Chat({ me, toast }) {
     sending.current = false;
     if (d.ok) { setText(""); setNotice(false); nearBottom.current = true; fetchNew(); } else toast?.(d.error);
   };
+  const sendPhoto = async (file) => {
+    if (!file || uploading) return;
+    if (!file.type.startsWith("image/")) { toast?.("사진 파일만 보낼 수 있어요."); return; }
+    setUploading(true);
+    try {
+      const s = await shrink(file).catch(() => null);
+      if (!s) { toast?.("이 사진은 보낼 수 없어요. 다른 사진을 골라 주세요."); return; }
+      const f = new FormData();
+      f.append("image", s.blob, "photo.jpg"); f.append("grade", String(grade));
+      f.append("w", String(s.w)); f.append("h", String(s.h));
+      if (text.trim()) f.append("text", text);
+      const d = await fetch("/api/chat/photo", { method: "POST", body: f }).then((r) => r.json()).catch(() => ({ error: "사진을 보내지 못했어요. 인터넷 연결을 확인해 주세요." }));
+      if (d.ok) { setText(""); nearBottom.current = true; fetchNew(); } else toast?.(d.error);
+    } finally { setUploading(false); if (fileRef.current) fileRef.current.value = ""; }
+  };
   const act = async (action, m) => {
     setMenu(null);
     if (action === "delete" && !confirm("이 메시지를 지울까요?")) return;
@@ -103,7 +142,7 @@ export default function Chat({ me, toast }) {
       {pin && (
         <div className="chat-pin">
           <span>📢</span>
-          <div style={{ flex: 1, minWidth: 0 }}><b>공지</b> {pin.text}</div>
+          <div style={{ flex: 1, minWidth: 0 }}><b>공지</b> {pin.text || (pin.img ? "📷 사진" : "")}</div>
           {admin && <button onClick={() => act("pin", null)} aria-label="고정 해제">✕</button>}
         </div>
       )}
@@ -127,11 +166,15 @@ export default function Chat({ me, toast }) {
                     </div>
                   )}
                   <div className="msg-row">
-                    <div className="bubble"
+                    <div className={`bubble${m.img ? " has-photo" : ""}`}
                       onClick={() => tapBubble(m.id)}
                       onPointerDown={() => pressStart(m.id)} onPointerUp={pressEnd} onPointerLeave={pressEnd} onPointerCancel={pressEnd}
                       onContextMenu={(e) => { e.preventDefault(); setMenu(m.id); }}>
-                      {m.notice && <b className="notice-tag">📢 공지 </b>}{m.text}
+                      {m.img && (
+                        <img className="msg-photo" src={m.img} alt="보낸 사진" loading="lazy" style={photoBox(m)}
+                          onClick={(e) => { e.stopPropagation(); if (press.current === "long") { press.current = null; return; } setViewer(m.img); }} draggable={false} />
+                      )}
+                      {(m.notice || m.text) && <div className={m.img ? "photo-cap" : undefined}>{m.notice && <b className="notice-tag">📢 공지 </b>}{m.text}</div>}
                     </div>
                     <div className="msg-side">
                       <button className="msg-more" aria-label="메시지 메뉴" onClick={() => setMenu(menu === m.id ? null : m.id)}>⋯</button>
@@ -160,12 +203,21 @@ export default function Chat({ me, toast }) {
           <label className="notice-check"><input type="checkbox" checked={notice} onChange={(e) => setNotice(e.target.checked)} /> 📢 공지로 보내기 (맨 위에 고정)</label>
         )}
         <div className="row gap">
+          <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => sendPhoto(e.target.files?.[0])} />
+          <button className="photo-btn" disabled={uploading} onClick={() => fileRef.current?.click()} aria-label="사진 보내기">{uploading ? <span className="spin" /> : "📷"}</button>
           <textarea rows={1} maxLength={300} placeholder="메시지 보내기" value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} />
           <button className="send-btn" disabled={!text.trim()} onClick={send} aria-label="보내기">↑</button>
         </div>
       </div>
+
+      {viewer && (
+        <div className="photo-viewer" onClick={() => setViewer(null)}>
+          <img src={viewer} alt="사진 크게 보기" />
+          <button aria-label="닫기">✕</button>
+        </div>
+      )}
     </div>
   );
 }
