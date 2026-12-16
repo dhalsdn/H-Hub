@@ -19,6 +19,11 @@ export default function Chat({ me, toast }) {
   const last = useRef(null);
   const nearBottom = useRef(true);
   const sending = useRef(false);
+  const press = useRef(null);
+  // 길게 누르기(아이패드·폰) 또는 짧게 누르기 모두 메뉴 열기
+  const pressStart = (id) => { clearTimeout(press.current); press.current = setTimeout(() => { press.current = "long"; setMenu(id); navigator.vibrate?.(15); }, 450); };
+  const pressEnd = () => { if (press.current !== "long") clearTimeout(press.current); };
+  const tapBubble = (id) => { if (press.current === "long") { press.current = null; return; } setMenu(menu === id ? null : id); };
 
   useEffect(() => { setRules(localStorage.getItem("hhub_chat_rules") !== "1"); }, []);
   useEffect(() => { setMsgs([]); setPin(null); setLoaded(false); last.current = null; }, [grade]);
@@ -122,16 +127,22 @@ export default function Chat({ me, toast }) {
                     </div>
                   )}
                   <div className="msg-row">
-                    <div className="bubble" onClick={() => setMenu(menu === m.id ? null : m.id)}>
+                    <div className="bubble"
+                      onClick={() => tapBubble(m.id)}
+                      onPointerDown={() => pressStart(m.id)} onPointerUp={pressEnd} onPointerLeave={pressEnd} onPointerCancel={pressEnd}
+                      onContextMenu={(e) => { e.preventDefault(); setMenu(m.id); }}>
                       {m.notice && <b className="notice-tag">📢 공지 </b>}{m.text}
                     </div>
-                    <span className="msg-time">{m.reports ? <span className="rep">⚠️{m.reports}</span> : null}{time(m.at)}</span>
+                    <div className="msg-side">
+                      <button className="msg-more" aria-label="메시지 메뉴" onClick={() => setMenu(menu === m.id ? null : m.id)}>⋯</button>
+                      <span className="msg-time">{m.reports ? <span className="rep">⚠️{m.reports}</span> : null}{time(m.at)}</span>
+                    </div>
                   </div>
                   {menu === m.id && (
                     <div className="msg-menu">
                       {!m.mine && <button onClick={() => { setMenu(null); openProfile(m.token); }}>프로필</button>}
                       {!m.mine && <button onClick={() => act("report", m)}>신고</button>}
-                      {(m.mine || admin) && <button onClick={() => act("delete", m)}>삭제</button>}
+                      {(m.mine || admin) && <button className="danger" onClick={() => act("delete", m)}>🗑 삭제</button>}
                       {admin && <button onClick={() => act("pin", m)}>공지 고정</button>}
                       {admin && !m.mine && <button onClick={() => act("mute", m)}>채팅 제한</button>}
                       {admin && !m.mine && <button onClick={() => act("unmute", m)}>제한 해제</button>}
