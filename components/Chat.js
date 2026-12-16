@@ -158,7 +158,7 @@ export default function Chat({ me, toast }) {
             <div key={m.id}>
               {showDay && <div className="chat-day">{d}</div>}
               <div className={`msg${m.mine ? " mine" : ""}${grouped ? " grouped" : ""}${m.notice ? " msg-notice" : ""}`}>
-                {!m.mine && (grouped ? <div style={{ width: 38 }} /> : <Avatar emoji={m.emoji} color={m.color} name={m.name} size={38} radius={13} onClick={() => openProfile(m.token)} />)}
+                {!m.mine && (grouped ? <div style={{ width: 38 }} /> : <Avatar emoji={m.emoji} photo={m.photo} color={m.color} name={m.name} size={38} radius={13} onClick={() => openProfile(m.token)} />)}
                 <div className="msg-body">
                   {!m.mine && !grouped && (
                     <div className="msg-name" onClick={() => openProfile(m.token)}>

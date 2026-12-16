@@ -45,7 +45,7 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
           <div className="title" style={{ fontSize: 34 }}>H-Hub</div>
           <div className="subtitle" style={{ fontSize: 17, color: "#64748b" }}>안녕, {me.user.name} 👋</div>
         </div>
-        <Avatar emoji={me.profile?.emoji} color={me.profile?.color} name={me.user.name} onClick={() => go("my")} />
+        <Avatar emoji={me.profile?.emoji} photo={me.profile?.photo} color={me.profile?.color} name={me.user.name} onClick={() => go("my")} />
       </div>
 
       <div className="home-cols">

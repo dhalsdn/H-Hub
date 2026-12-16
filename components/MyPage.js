@@ -82,7 +82,7 @@ export default function MyPage({ me, onLogout, reload, toast }) {
       <div className="col">
       <div className="card" style={{ marginTop: 22 }}>
         <div className="row gap">
-          <Avatar emoji={me.profile?.emoji} color={me.profile?.color} name={u.name} size={64} radius={18} />
+          <Avatar emoji={me.profile?.emoji} photo={me.profile?.photo} color={me.profile?.color} name={u.name} size={64} radius={18} />
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 20, fontWeight: 800 }}>{u.name}</div>
             <div className="muted" style={{ marginTop: 4 }}>{u.grade}학년 {u.cls}반 {u.num}번</div>

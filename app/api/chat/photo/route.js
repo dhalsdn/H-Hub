@@ -27,7 +27,7 @@ export async function POST(req) {
   if (bad.error) return fail(bad.error);
   if (!(await takePhotoQuota(me.id))) return fail("사진은 하루에 10장까지 보낼 수 있어요.", 429);
 
-  const saved = await savePhoto(grade, buf);
+  const saved = await savePhoto(`chat/${grade}`, buf);
   if (saved.error) return fail(saved.error);
   const clamp = (v) => Math.min(4000, Math.max(0, Number(v) || 0));
   const r = await post(user, form.get("text") || "", { img: saved.url, w: clamp(form.get("w")), h: clamp(form.get("h")) });
