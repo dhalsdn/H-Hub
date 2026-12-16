@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { hm, kst } from "@/lib/school";
 import { postJSON, useVisiblePoll } from "./hooks";
+import { Avatar, openProfile } from "./Profile";
 
 export function useRanking(period, refreshKey, mode = "person") {
   const [data, setData] = useState(null);
@@ -32,7 +33,7 @@ function useCheered() {
 }
 
 function CheerBtn({ row, cheered, onCheer }) {
-  if (!row.token) return null;
+  if (!row.token || row.me) return null;
   const done = cheered.includes(row.token);
   return (
     <button className={`cheer${done ? " done" : ""}`} disabled={done} aria-label={`${row.name} 응원하기`}
@@ -93,7 +94,9 @@ export default function Ranking({ refreshKey, toast }) {
             const st = podiumStyle[r.rank];
             return (
               <div className="pod" key={r.rank}>
-                <div className="av" style={{ background: st.av }}>{r.name[0]}</div>
+                <div style={{ display: "flex", justifyContent: "center", position: "relative" }}>
+                  <Avatar emoji={r.emoji} color={r.emoji ? r.color : st.av} name={r.name} size={56} radius={16} onClick={() => openProfile(r.token)} />
+                </div>
                 <div className="nm">{r.badge && <span title="지난주 TOP3">{r.badge}</span>}{r.name}{r.me && <span className="tag" style={{ marginLeft: 4 }}>나</span>}</div>
                 <div className="tm">{hm(r.seconds)}<br />{r.cls}반 <CheerBtn row={r} cheered={cheered} onCheer={cheer} /></div>
                 <div className="base" style={{ background: st.base, height: st.h }}>{st.medal} {r.rank}</div>
@@ -106,7 +109,8 @@ export default function Ranking({ refreshKey, toast }) {
       {!isClass && rows.slice(3).map((r) => (
         <div key={r.rank} className={`rank-row${r.me ? " me" : ""}`}>
           <div className="rank-no">{r.rank}</div>
-          <div style={{ fontSize: 17, fontWeight: 600, whiteSpace: "nowrap" }}>{r.badge && <span title="지난주 TOP3">{r.badge}</span>}{r.name}</div>
+          <Avatar emoji={r.emoji} color={r.color} name={r.name} size={34} radius={11} onClick={() => openProfile(r.token)} />
+          <div style={{ fontSize: 17, fontWeight: 600, whiteSpace: "nowrap", cursor: "pointer" }} onClick={() => openProfile(r.token)}>{r.badge && <span title="지난주 TOP3">{r.badge}</span>}{r.name}</div>
           <span className="cls">{r.cls}반</span>
           {r.me && <span className="tag">나</span>}
           <div style={{ marginLeft: "auto", fontWeight: 700, whiteSpace: "nowrap" }}>{hm(r.seconds)}</div>

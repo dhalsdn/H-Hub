@@ -5,6 +5,7 @@ import { dateKey, weekKey } from "@/lib/time";
 import { setNotice, addEvent, removeEvent, getBoard, clearBoardCache } from "@/lib/board";
 import { addSong, removeSong, setSongLink, pinSong, getSongs, getPins, getRequests, approveRequest, rejectRequest } from "@/lib/songs";
 import { clearRankCache } from "@/lib/study";
+import { removeProfile } from "@/lib/profile";
 
 // 관리자 기능: 학번 조회 / 비밀번호 초기화 / 계정 삭제
 export async function POST(req) {
@@ -67,6 +68,7 @@ export async function POST(req) {
     await store.zrem(`day:${dateKey()}:${info.grade}`, sid);
     await store.zrem(`week:${weekKey()}:${info.grade}`, sid);
     await store.hdel(`names:${info.grade}`, sid);
+    await removeProfile(sid, info.grade);
     await store.del(`hist:${sid}`);
     await store.del(`subj:${sid}`);
     clearRankCache();

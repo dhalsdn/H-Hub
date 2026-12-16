@@ -5,6 +5,7 @@ import { electiveGroup, hm, personalDdays } from "@/lib/school";
 import useChoices from "./useChoices";
 import { AdminPanel, PasswordChange } from "./Account";
 import Records from "./Records";
+import { Avatar, ProfileEditor } from "./Profile";
 import { postJSON, useTheme } from "./hooks";
 
 // 나만의 D-day (시험, 수행평가, 대회 등)
@@ -81,10 +82,12 @@ export default function MyPage({ me, onLogout, reload, toast }) {
       <div className="col">
       <div className="card" style={{ marginTop: 22 }}>
         <div className="row gap">
-          <div className="avatar" style={{ width: 64, height: 64, borderRadius: 18, fontSize: 26 }}>{u.name[0]}</div>
-          <div>
+          <Avatar emoji={me.profile?.emoji} color={me.profile?.color} name={u.name} size={64} radius={18} />
+          <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 20, fontWeight: 800 }}>{u.name}</div>
             <div className="muted" style={{ marginTop: 4 }}>{u.grade}학년 {u.cls}반 {u.num}번</div>
+            {me.profile?.status && <div style={{ fontSize: 14, marginTop: 6, color: "var(--sub)" }}>“{me.profile.status}”</div>}
+            {me.profile?.goal && <div style={{ fontSize: 13, marginTop: 4, color: "#ea580c", fontWeight: 600 }}>🎯 {me.profile.goal}</div>}
           </div>
         </div>
         <div className="stats">
@@ -139,6 +142,7 @@ export default function MyPage({ me, onLogout, reload, toast }) {
         </div>
       )}
       <div style={{ marginTop: 24 }} />
+      <ProfileEditor me={me} reload={reload} toast={toast} />
       <DdayEditor me={me} reload={reload} toast={toast} />
       <ThemePicker />
       <PasswordChange />

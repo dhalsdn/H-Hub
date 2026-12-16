@@ -6,6 +6,7 @@ import useChoices from "./useChoices";
 import SubjectPicker from "./SubjectPicker";
 import { useMonthMeals, useSubject, useWide } from "./hooks";
 import { SongCard } from "./Song";
+import { Avatar } from "./Profile";
 
 export function useGoal() {
   const [goal, setGoal] = useState(180);
@@ -44,7 +45,7 @@ export default function Home({ me, now, running, elapsed, start, stop, rankKey, 
           <div className="title" style={{ fontSize: 34 }}>H-Hub</div>
           <div className="subtitle" style={{ fontSize: 17, color: "#64748b" }}>안녕, {me.user.name} 👋</div>
         </div>
-        <button className="avatar" onClick={() => go("my")}>{me.user.name[0]}</button>
+        <Avatar emoji={me.profile?.emoji} color={me.profile?.color} name={me.user.name} onClick={() => go("my")} />
       </div>
 
       <div className="home-cols">
