@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { store } from "@/lib/store";
 import { currentUser, parseAnyId, forgetUser } from "@/lib/auth";
-import { deleteAccount, findBadClassAccounts, deleteBadClassAccounts } from "@/lib/account";
+import { deleteAccount, findBadClassAccounts, deleteBadClassAccounts, listAccounts } from "@/lib/account";
 import { dateKey } from "@/lib/time";
 import { setNotice, addEvent, removeEvent, getBoard, clearBoardCache } from "@/lib/board";
-import { addSong, removeSong, setSongLink, pinSong, getSongs, getPins, getRequests, approveRequest, rejectRequest } from "@/lib/songs";
+import { addSong, removeSong, setSongLink, pinSong, getSongs, getPins, getRequests, approveRequest, rejectRequest, autoLinkAll, importPlaylist } from "@/lib/songs";
+import { ytEnabled } from "@/lib/youtube";
 import { clearRankCache } from "@/lib/study";
 
 // 관리자 기능: 학번 조회 / 비밀번호 초기화 / 계정 삭제
@@ -17,7 +18,19 @@ export async function POST(req) {
   // 오늘의 노래
   if (String(action).startsWith("song")) {
     let r = { ok: true };
-    if (action === "songAdd") r = await addSong(body);
+    let message = null;
+    if (action === "songAdd") {
+      r = await addSong(body);
+      if (!r.error) message = r.warn ? `노래를 추가했어요. (${r.warn})` : r.yt && !String(body.url || "").trim() ? "노래를 추가했어요. 유튜브 영상도 자동으로 찾았어요 🎧" : "노래를 추가했어요.";
+    }
+    else if (action === "songAuto") {
+      r = await autoLinkAll();
+      if (!r.error) message = r.warn ? `${r.found}곡 링크를 찾았어요. ${r.warn}` : `${r.found}곡의 유튜브 영상을 찾았어요.${r.left ? ` 아직 ${r.left}곡 남았어요. 한 번 더 눌러 주세요.` : ""}`;
+    }
+    else if (action === "songImport") {
+      r = await importPlaylist(body.url);
+      if (!r.error) message = `재생목록에서 ${r.added}곡을 추가했어요.${r.skipped ? ` (이미 있는 ${r.skipped}곡은 건너뜀)` : ""}`;
+    }
     else if (action === "songLink") r = await setSongLink(String(body.songId || ""), body.url);
     else if (action === "songRemove") await removeSong(String(body.songId || ""));
     else if (action === "songPin") await pinSong(dateKey(), body.songId ? String(body.songId) : null);
@@ -28,7 +41,7 @@ export async function POST(req) {
     clearBoardCache();
     const [songs, pins, requests] = await Promise.all([getSongs(), getPins(), getRequests()]);
     const messages = { songAdd: "노래를 추가했어요.", songRemove: "노래를 지웠어요.", songPin: "오늘의 노래를 바꿨어요.", songApprove: "신청곡을 목록에 넣었어요.", songReject: "신청곡을 거절했어요.", songLink: "링크를 저장했어요." };
-    return NextResponse.json({ ok: true, message: messages[action] || null, songs, pinned: pins[dateKey()] || null, requests, board: await getBoard() });
+    return NextResponse.json({ ok: true, message: message || messages[action] || null, ytReady: ytEnabled(), songs, pinned: pins[dateKey()] || null, requests, board: await getBoard() });
   }
 
   // 공지·학사일정 (학번 필요 없음)
@@ -44,6 +57,9 @@ export async function POST(req) {
     else await removeEvent(body.date, body.title);
     return NextResponse.json({ ok: true, message: action === "addEvent" ? "일정을 추가했어요." : "일정을 지웠어요.", board: await getBoard() });
   }
+
+  // 가입 학생 명단 (학년별, 반·번호 순)
+  if (action === "roster") return NextResponse.json({ ok: true, ...(await listAccounts(Number(body.grade) || 1)) });
 
   // 없는 반(7반 이상)으로 가입한 계정 찾기 / 한꺼번에 삭제
   if (action === "badClasses") return NextResponse.json({ ok: true, list: await findBadClassAccounts() });

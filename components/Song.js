@@ -55,8 +55,12 @@ export function SongAdmin({ reload }) {
   const [data, setData] = useState(null);
   const [f, setF] = useState({ title: "", artist: "", url: "" });
   const [msg, setMsg] = useState(null);
+  const [plUrl, setPlUrl] = useState("");
+  const [busy, setBusy] = useState(null);
   const run = async (body) => {
-    const d = await postJSON("/api/admin", body);
+    setBusy(body.action); setMsg(null);
+    const d = await postJSON("/api/admin", body).finally(() => setBusy(null));
+    if (d.ok && body.action === "songImport") setPlUrl("");
     if (d.ok) { setData(d); if (d.message) setMsg({ ok: true, text: d.message }); if (body.action === "songAdd") setF({ title: "", artist: "", url: "" }); if (body.action !== "songList") reload?.(); }
     else setMsg({ ok: false, text: d.error });
   };
@@ -69,6 +73,23 @@ export function SongAdmin({ reload }) {
   return (
     <div className="panel">
       <b>🎵 오늘의 노래</b>
+      {data.ytReady ? (
+        <div className="yt-auto">
+          <div style={{ fontSize: 14, fontWeight: 700 }}>🤖 자동으로 채우기</div>
+          <div className="muted" style={{ fontSize: 12 }}>유튜브 재생목록 링크 하나만 넣으면 그 안의 곡이 전부 들어가요. 링크 없는 곡은 유튜브에서 자동으로 찾아요.</div>
+          <div className="row gap">
+            <input placeholder="유튜브 재생목록 링크 (list=… 가 있는 주소)" value={plUrl} onChange={(e) => setPlUrl(e.target.value)} />
+            <button className="small-primary" style={{ flex: "none", width: 96 }} disabled={!plUrl.trim() || !!busy} onClick={() => run({ action: "songImport", url: plUrl })}>{busy === "songImport" ? "가져오는 중…" : "가져오기"}</button>
+          </div>
+          {data.songs.some((s) => !s.yt) && (
+            <button className="small-primary" disabled={!!busy} onClick={() => run({ action: "songAuto" })}>
+              {busy === "songAuto" ? "찾는 중…" : `🔎 링크 없는 ${data.songs.filter((s) => !s.yt).length}곡 자동으로 찾기`}
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="muted" style={{ fontSize: 12 }}>💡 Vercel에 <b>YOUTUBE_API_KEY</b>를 넣으면 재생목록 한 번에 가져오기, 유튜브 링크 자동 찾기를 쓸 수 있어요.</div>
+      )}
       <div style={{ fontSize: 14, fontWeight: 700 }}>신청곡 {data.requests.length}개</div>
       {data.requests.map((r) => (
         <div key={r.id} className="song-row">
@@ -86,8 +107,8 @@ export function SongAdmin({ reload }) {
         <input placeholder="제목" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} />
         <input placeholder="가수" value={f.artist} onChange={(e) => setF({ ...f, artist: e.target.value })} />
       </div>
-      <input placeholder="유튜브 링크 (선택, 없으면 검색 결과로 연결)" value={f.url} onChange={(e) => setF({ ...f, url: e.target.value })} />
-      <button className="small-primary" disabled={!f.title.trim() || !f.artist.trim()} onClick={() => run({ action: "songAdd", ...f })}>추가</button>
+      <input placeholder={data.ytReady ? "유튜브 링크 (선택, 비우면 자동으로 찾아요)" : "유튜브 링크 (선택, 없으면 검색 결과로 연결)"} value={f.url} onChange={(e) => setF({ ...f, url: e.target.value })} />
+      <button className="small-primary" disabled={!f.title.trim() || !f.artist.trim() || !!busy} onClick={() => run({ action: "songAdd", ...f })}>{busy === "songAdd" ? "추가하는 중…" : "추가"}</button>
       <div style={{ fontSize: 14, fontWeight: 700, marginTop: 6 }}>목록 {data.songs.length}곡 <span className="muted" style={{ fontWeight: 400, fontSize: 12 }}>(날짜마다 순서대로 돌아가요)</span></div>
       <div className="song-list">
         {data.songs.map((s) => (

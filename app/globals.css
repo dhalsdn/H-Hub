@@ -337,7 +337,7 @@ input { font: inherit; }
   .toast { left: calc(50% + 110px); bottom: 40px; }
 
   /* 홈: 왼쪽(공지·D-day·공부·노래) / 오른쪽(급식·지금·TOP3·일정) */
-  .home-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin-top: 8px; }
+  .home-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 8px; }
   .home-cols > .col { display: block; }
   .home-cols > .col > :first-child { margin-top: 0 !important; }
   .home-cols .study-card { margin-top: 18px; }
@@ -348,7 +348,7 @@ input { font: inherit; }
   .timer-rank { padding-top: 8px; }
 
   /* 마이페이지: 왼쪽 프로필·기록 / 오른쪽 설정 */
-  .my-cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: start; }
+  .my-cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
   .my-cols > .col { display: block; }
   .bars .bar-track { height: 150px; }
 
@@ -500,3 +500,19 @@ input { font: inherit; }
 
 /* 프로필 사진 */
 .avatar-photo { object-fit: cover; background: var(--line); display: block; -webkit-touch-callout: none; user-select: none; }
+
+/* 관리자: 가입 학생 명단 */
+.roster-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.roster-tabs button { padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--sub); font-weight: 700; font-size: 13px; }
+.roster-tabs button span { display: block; font-size: 11px; font-weight: 500; color: var(--faint); }
+.roster-tabs button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.roster-tabs button.on span { color: rgba(255,255,255,.8); }
+.roster-list { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; max-height: 460px; overflow-y: auto; }
+.roster-item + .roster-item { border-top: 1px solid var(--line); }
+.roster-item.on { background: var(--bg); }
+.roster-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 12px; text-align: left; color: var(--text); font-size: 15px; }
+.roster-num { width: 38px; color: var(--faint); font-size: 13px; font-weight: 600; }
+.roster-name { flex: 1; font-weight: 700; }
+.roster-id { color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; }
+.roster-tag { font-size: 11px; padding: 2px 6px; border-radius: 6px; background: #fee2e2; color: #b91c1c; font-weight: 700; }
+.yt-auto { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }

@@ -38,6 +38,79 @@ export function PasswordChange() {
   );
 }
 
+// 가입 학생 명단: 학년 → 반 → 번호 순. 이름을 누르면 비밀번호 초기화·계정 삭제
+function RosterAdmin() {
+  const [grade, setGrade] = useState(null);
+  const [cls, setCls] = useState(1);
+  const [data, setData] = useState(null);
+  const [sel, setSel] = useState(null);
+  const [q, setQ] = useState("");
+  const [msg, setMsg] = useState(null);
+  const load = async (g) => {
+    setGrade(g); setSel(null); setMsg(null);
+    const d = await post("/api/admin", { action: "roster", grade: g });
+    setData(d.ok ? d : null);
+    if (!d.ok) setMsg({ ok: false, text: d.error });
+  };
+  const act = async (action, s) => {
+    const ask = action === "delete"
+      ? `${s.id} ${s.name} 계정을 삭제할까요?\n공부 기록·프로필도 함께 지워지고, 되돌릴 수 없어요.`
+      : `${s.id} ${s.name} 비밀번호를 초기화할까요?`;
+    if (!confirm(ask)) return;
+    const d = await post("/api/admin", { action, id: s.id });
+    setMsg(d.ok ? { ok: true, text: d.message } : { ok: false, text: d.error });
+    if (d.ok && action === "delete") { setSel(null); const r = await post("/api/admin", { action: "roster", grade }); if (r.ok) setData(r); }
+  };
+  const query = q.trim();
+  const list = !data ? [] : query
+    ? Object.values(data.classes).flat().filter((s) => s.name.includes(query) || s.id.includes(query))
+    : data.classes[cls] || [];
+  return (
+    <div className="panel">
+      <b>👥 가입 학생 명단</b>
+      <div className="muted" style={{ fontSize: 13 }}>반별로 번호 순서대로 보여요. 학생을 누르면 비밀번호 초기화나 계정 삭제를 할 수 있어요.</div>
+      <div className="seg mini">
+        {[1, 2, 3].map((g) => <button key={g} className={grade === g ? "on" : ""} onClick={() => load(g)}>{g}학년</button>)}
+      </div>
+      {grade && data && (
+        <>
+          <div className="muted" style={{ fontSize: 13 }}>{grade}학년 가입 {data.total}명</div>
+          <input placeholder="이름이나 학번으로 찾기" value={q} onChange={(e) => { setQ(e.target.value); setSel(null); }} />
+          {!query && (
+            <div className="roster-tabs">
+              {Object.keys(data.classes).map((c) => (
+                <button key={c} className={Number(c) === cls ? "on" : ""} onClick={() => { setCls(Number(c)); setSel(null); }}>
+                  {c}반 <span>{data.classes[c].length}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="roster-list">
+            {list.length === 0 && <div className="muted" style={{ padding: 10 }}>{query ? "찾는 학생이 없어요." : "아직 가입한 학생이 없어요."}</div>}
+            {list.map((s) => (
+              <div key={s.id} className={`roster-item${sel === s.id ? " on" : ""}`}>
+                <button className="roster-row" onClick={() => setSel(sel === s.id ? null : s.id)}>
+                  <span className="roster-num">{s.num}번</span>
+                  <span className="roster-name">{s.name}</span>
+                  {s.muted && <span className="roster-tag">채팅 제한</span>}
+                  <span className="roster-id">{s.id}</span>
+                </button>
+                {sel === s.id && (
+                  <div className="row gap" style={{ padding: "0 10px 10px" }}>
+                    <button className="small-primary" onClick={() => act("reset", s)}>비밀번호 초기화</button>
+                    <button className="small-primary danger" onClick={() => act("delete", s)}>계정 삭제</button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+      {msg && <div className={msg.ok ? "ok" : "error"}>{msg.text}</div>}
+    </div>
+  );
+}
+
 // 없는 반(7반 이상)으로 가입한 계정 정리
 function BadClassAdmin() {
   const [list, setList] = useState(null);
@@ -149,6 +222,7 @@ export function AdminPanel({ board, reload }) {
           {msg && <div className={msg.ok ? "ok" : "error"}>{msg.text}</div>}
         </div>
       )}
+      {open && <RosterAdmin />}
       {open && <BadClassAdmin />}
     </>
   );
