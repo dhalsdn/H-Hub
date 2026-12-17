@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { store } from "@/lib/store";
-import { currentUser, parseStudentId, forgetUser } from "@/lib/auth";
-import { dateKey, weekKey } from "@/lib/time";
+import { currentUser, parseAnyId, forgetUser } from "@/lib/auth";
+import { deleteAccount, findBadClassAccounts, deleteBadClassAccounts } from "@/lib/account";
+import { dateKey } from "@/lib/time";
 import { setNotice, addEvent, removeEvent, getBoard, clearBoardCache } from "@/lib/board";
 import { addSong, removeSong, setSongLink, pinSong, getSongs, getPins, getRequests, approveRequest, rejectRequest } from "@/lib/songs";
 import { clearRankCache } from "@/lib/study";
-import { removeProfile } from "@/lib/profile";
 
 // 관리자 기능: 학번 조회 / 비밀번호 초기화 / 계정 삭제
 export async function POST(req) {
@@ -45,8 +45,15 @@ export async function POST(req) {
     return NextResponse.json({ ok: true, message: action === "addEvent" ? "일정을 추가했어요." : "일정을 지웠어요.", board: await getBoard() });
   }
 
+  // 없는 반(7반 이상)으로 가입한 계정 찾기 / 한꺼번에 삭제
+  if (action === "badClasses") return NextResponse.json({ ok: true, list: await findBadClassAccounts() });
+  if (action === "cleanupClasses") {
+    const list = await deleteBadClassAccounts();
+    return NextResponse.json({ ok: true, list: [], message: list.length ? `7반 이상 계정 ${list.length}개를 삭제했어요. (${list.map((a) => a.id).join(", ")})` : "지울 계정이 없어요." });
+  }
+
   const sid = String(id).trim();
-  const info = parseStudentId(sid);
+  const info = parseAnyId(sid);
   if (!info) return NextResponse.json({ error: "학번 5자리를 확인해 주세요." }, { status: 400 });
   const user = await store.hgetall(`user:${sid}`);
   if (!user || !user.name) return NextResponse.json({ error: "가입하지 않은 학번이에요." }, { status: 404 });
@@ -61,16 +68,7 @@ export async function POST(req) {
   }
   if (action === "delete") {
     // 계정과 이번 주 기록까지 삭제 (남의 학번으로 가입한 경우 등)
-    await store.del(`user:${sid}`); forgetUser(sid);
-    await store.del(`running:${sid}`);
-    await store.del(`total:${sid}`);
-    await store.del(`days:${sid}`);
-    await store.zrem(`day:${dateKey()}:${info.grade}`, sid);
-    await store.zrem(`week:${weekKey()}:${info.grade}`, sid);
-    await store.hdel(`names:${info.grade}`, sid);
-    await removeProfile(sid, info.grade);
-    await store.del(`hist:${sid}`);
-    await store.del(`subj:${sid}`);
+    await deleteAccount(sid);
     clearRankCache();
     return NextResponse.json({ ok: true, message: `${sid} 계정을 삭제했어요. 이제 이 학번으로 새로 가입할 수 있어요.` });
   }

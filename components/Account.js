@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SongAdmin } from "./Song";
 
 async function post(url, body) {
@@ -35,6 +35,39 @@ export function PasswordChange() {
         </div>
       )}
     </>
+  );
+}
+
+// 없는 반(7반 이상)으로 가입한 계정 정리
+function BadClassAdmin() {
+  const [list, setList] = useState(null);
+  const [msg, setMsg] = useState(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { post("/api/admin", { action: "badClasses" }).then((d) => setList(d.ok ? d.list : [])); }, []);
+  const clean = async () => {
+    if (!confirm(`7반 이상으로 가입한 계정 ${list.length}개를 모두 삭제할까요?\n(공부 기록·프로필도 함께 지워져요)`)) return;
+    setBusy(true);
+    const d = await post("/api/admin", { action: "cleanupClasses" });
+    setBusy(false);
+    setMsg(d.ok ? { ok: true, text: d.message } : { ok: false, text: d.error });
+    if (d.ok) setList(d.list);
+  };
+  return (
+    <div className="panel">
+      <b>🧹 없는 반 계정 정리</b>
+      <div className="muted" style={{ fontSize: 13 }}>학년마다 1~6반까지만 있어요. 7반 이상 학번으로는 이제 가입·로그인할 수 없고, 이미 가입한 계정은 여기서 지울 수 있어요.</div>
+      {list === null ? <div className="muted">찾는 중…</div> : list.length === 0 ? (
+        <div className="ok">7반 이상으로 가입한 계정이 없어요.</div>
+      ) : (
+        <>
+          <div style={{ fontSize: 14, lineHeight: 1.7 }}>
+            {list.map((a) => <div key={a.id}>{a.id} · {a.name || "(이름 없음)"} <span className="muted">({a.id[0]}학년 {Number(a.id.slice(1, 3))}반)</span></div>)}
+          </div>
+          <button className="small-primary danger" disabled={busy} onClick={clean}>{busy ? "삭제하는 중…" : `${list.length}개 계정 모두 삭제`}</button>
+        </>
+      )}
+      {msg && <div className={msg.ok ? "ok" : "error"}>{msg.text}</div>}
+    </div>
   );
 }
 
@@ -116,6 +149,7 @@ export function AdminPanel({ board, reload }) {
           {msg && <div className={msg.ok ? "ok" : "error"}>{msg.text}</div>}
         </div>
       )}
+      {open && <BadClassAdmin />}
     </>
   );
 }

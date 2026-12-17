@@ -6,7 +6,7 @@ import { rememberName } from "@/lib/study";
 export async function POST(req) {
   const { id = "", name = "", pin = "" } = await req.json().catch(() => ({}));
   const sid = String(id).trim();
-  if (!parseStudentId(sid)) return NextResponse.json({ error: "학번 5자리를 정확히 입력해 주세요. (예: 20105)" }, { status: 400 });
+  if (!parseStudentId(sid)) return NextResponse.json({ error: "학번 5자리를 정확히 입력해 주세요. 반은 1~6반이에요. (예: 20105)" }, { status: 400 });
   if (!/^\d{4}$/.test(String(pin))) return NextResponse.json({ error: "비밀번호는 숫자 4자리예요." }, { status: 400 });
 
   const user = await store.hgetall(`user:${sid}`);
