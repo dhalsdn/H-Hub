@@ -25,6 +25,35 @@ const photoBox = (m) => {
   return { width: W, height: Math.round(Math.min(320, Math.max(90, W * ratio))) };
 };
 
+// 음성 메시지 재생기 (한 번에 하나만 재생)
+let playing = null;
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+function VoicePlayer({ src, dur, mine }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  const [t, setT] = useState(0);
+  const toggle = (e) => {
+    e.stopPropagation();
+    const a = ref.current;
+    if (!a) return;
+    if (on) { a.pause(); return; }
+    if (playing && playing !== a) playing.pause();
+    playing = a;
+    a.play().catch(() => setOn(false));
+  };
+  const total = dur || 1;
+  return (
+    <div className={`voice${mine ? " mine" : ""}`} onClick={(e) => e.stopPropagation()}>
+      <audio ref={ref} src={src} preload="none"
+        onPlay={() => setOn(true)} onPause={() => setOn(false)}
+        onEnded={() => { setOn(false); setT(0); }} onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} />
+      <button className="voice-btn" onClick={toggle} aria-label={on ? "일시정지" : "재생"}>{on ? "❚❚" : "▶"}</button>
+      <div className="voice-bar"><div style={{ width: `${Math.min(100, (t / total) * 100)}%` }} /></div>
+      <span className="voice-time">{mmss(on || t ? t : total)}</span>
+    </div>
+  );
+}
+
 const day = (ms) => { const d = new Date(ms + 9 * 3600000); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${"일월화수목금토"[d.getUTCDay()]}요일`; };
 
 export default function Chat({ me, toast }) {
@@ -40,6 +69,8 @@ export default function Chat({ me, toast }) {
   const [uploading, setUploading] = useState(false);
   const [viewer, setViewer] = useState(null); // 크게 보는 사진 주소
   const fileRef = useRef(null);
+  const [rec, setRec] = useState(null); // 녹음 중이면 { sec }
+  const recRef = useRef(null);
   const last = useRef(null);
   const nearBottom = useRef(true);
   const sending = useRef(false);
@@ -103,6 +134,54 @@ export default function Chat({ me, toast }) {
       if (d.ok) { setText(""); nearBottom.current = true; fetchNew(); } else toast?.(d.error);
     } finally { setUploading(false); if (fileRef.current) fileRef.current.value = ""; }
   };
+  // ---- 음성 메시지 녹음 (최대 1분) ----
+  const startRec = async () => {
+    if (rec || uploading) return;
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") { toast?.("이 브라우저에서는 녹음할 수 없어요."); return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch { toast?.("마이크를 쓸 수 없어요. 설정에서 마이크 권한을 허용해 주세요."); return; }
+    const type = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"].find((x) => MediaRecorder.isTypeSupported?.(x));
+    let mr;
+    try { mr = new MediaRecorder(stream, { ...(type ? { mimeType: type } : {}), audioBitsPerSecond: 32000 }); }
+    catch { mr = new MediaRecorder(stream); }
+    const r = { mr, stream, chunks: [], at: Date.now(), send: false };
+    mr.ondataavailable = (e) => { if (e.data?.size) r.chunks.push(e.data); };
+    mr.onstop = () => {
+      stream.getTracks().forEach((tr) => tr.stop());
+      clearInterval(r.tick);
+      recRef.current = null; setRec(null);
+      const sec = Math.min(60, Math.round((Date.now() - r.at) / 1000));
+      if (!r.send) return;
+      if (sec < 1) { toast?.("너무 짧아요. 조금 더 길게 녹음해 주세요."); return; }
+      sendVoice(new Blob(r.chunks, { type: mr.mimeType || type || "audio/mp4" }), sec);
+    };
+    r.tick = setInterval(() => {
+      const sec = Math.floor((Date.now() - r.at) / 1000);
+      setRec({ sec });
+      if (sec >= 60) stopRec(true);
+    }, 250);
+    recRef.current = r; setRec({ sec: 0 });
+    mr.start();
+  };
+  const stopRec = (send) => {
+    const r = recRef.current;
+    if (!r || r.mr.state === "inactive") return;
+    r.send = send;
+    r.mr.stop();
+  };
+  useEffect(() => () => { const r = recRef.current; if (r) { r.send = false; try { r.mr.stop(); } catch {} } }, []);
+  const sendVoice = async (blob, sec) => {
+    setUploading(true);
+    try {
+      const f = new FormData();
+      f.append("audio", blob, blob.type.includes("webm") ? "voice.webm" : "voice.m4a");
+      f.append("dur", String(sec)); f.append("grade", String(grade));
+      const d = await fetch("/api/chat/voice", { method: "POST", body: f }).then((r) => r.json()).catch(() => ({ error: "음성 메시지를 보내지 못했어요. 인터넷 연결을 확인해 주세요." }));
+      if (d.ok) { nearBottom.current = true; fetchNew(); } else toast?.(d.error);
+    } finally { setUploading(false); }
+  };
+
   const act = async (action, m) => {
     setMenu(null);
     if (action === "delete" && !confirm("이 메시지를 지울까요?")) return;
@@ -142,7 +221,7 @@ export default function Chat({ me, toast }) {
       {pin && (
         <div className="chat-pin">
           <span>📢</span>
-          <div style={{ flex: 1, minWidth: 0 }}><b>공지</b> {pin.text || (pin.img ? "📷 사진" : "")}</div>
+          <div style={{ flex: 1, minWidth: 0 }}><b>공지</b> {pin.text || (pin.img ? "📷 사진" : pin.voice ? "🎤 음성 메시지" : "")}</div>
           {admin && <button onClick={() => act("pin", null)} aria-label="고정 해제">✕</button>}
         </div>
       )}
@@ -166,7 +245,7 @@ export default function Chat({ me, toast }) {
                     </div>
                   )}
                   <div className="msg-row">
-                    <div className={`bubble${m.img ? " has-photo" : ""}`}
+                    <div className={`bubble${m.img ? " has-photo" : ""}${m.voice ? " has-voice" : ""}`}
                       onClick={() => tapBubble(m.id)}
                       onPointerDown={() => pressStart(m.id)} onPointerUp={pressEnd} onPointerLeave={pressEnd} onPointerCancel={pressEnd}
                       onContextMenu={(e) => { e.preventDefault(); setMenu(m.id); }}>
@@ -174,6 +253,7 @@ export default function Chat({ me, toast }) {
                         <img className="msg-photo" src={m.img} alt="보낸 사진" loading="lazy" style={photoBox(m)}
                           onClick={(e) => { e.stopPropagation(); if (press.current === "long") { press.current = null; return; } setViewer(m.img); }} draggable={false} />
                       )}
+                      {m.voice && <VoicePlayer src={m.voice} dur={m.dur} mine={m.mine} />}
                       {(m.notice || m.text) && <div className={m.img ? "photo-cap" : undefined}>{m.notice && <b className="notice-tag">📢 공지 </b>}{m.text}</div>}
                     </div>
                     <div className="msg-side">
@@ -202,14 +282,24 @@ export default function Chat({ me, toast }) {
         {admin && (
           <label className="notice-check"><input type="checkbox" checked={notice} onChange={(e) => setNotice(e.target.checked)} /> 📢 공지로 보내기 (맨 위에 고정)</label>
         )}
-        <div className="row gap">
-          <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => sendPhoto(e.target.files?.[0])} />
-          <button className="photo-btn" disabled={uploading} onClick={() => fileRef.current?.click()} aria-label="사진 보내기">{uploading ? <span className="spin" /> : "📷"}</button>
-          <textarea rows={1} maxLength={300} placeholder="메시지 보내기" value={text}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} />
-          <button className="send-btn" disabled={!text.trim()} onClick={send} aria-label="보내기">↑</button>
-        </div>
+        {rec ? (
+          <div className="row gap rec-bar">
+            <button className="rec-cancel" onClick={() => stopRec(false)} aria-label="녹음 취소">✕</button>
+            <div className="rec-info"><span className="rec-dot" /> 녹음 중 <b>{mmss(rec.sec)}</b> <span className="muted">/ 1:00</span></div>
+            <button className="send-btn" onClick={() => stopRec(true)} aria-label="음성 메시지 보내기">↑</button>
+          </div>
+        ) : (
+          <div className="row gap">
+            <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => sendPhoto(e.target.files?.[0])} />
+            <button className="photo-btn" disabled={uploading} onClick={() => fileRef.current?.click()} aria-label="사진 보내기">{uploading ? <span className="spin" /> : "📷"}</button>
+            <textarea rows={1} maxLength={300} placeholder="메시지 보내기" value={text}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} />
+            {text.trim()
+              ? <button className="send-btn" onClick={send} aria-label="보내기">↑</button>
+              : <button className="photo-btn mic-btn" disabled={uploading} onClick={startRec} aria-label="음성 메시지 녹음">🎤</button>}
+          </div>
+        )}
       </div>
 
       {viewer && (

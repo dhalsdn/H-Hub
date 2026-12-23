@@ -516,3 +516,21 @@ input { font: inherit; }
 .roster-id { color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; }
 .roster-tag { font-size: 11px; padding: 2px 6px; border-radius: 6px; background: #fee2e2; color: #b91c1c; font-weight: 700; }
 .yt-auto { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+
+/* 톡방 음성 메시지 */
+.bubble.has-voice { padding: 8px 12px; }
+.voice { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+.voice-btn { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; display: grid; place-items: center; }
+.voice.mine .voice-btn { background: #fff; color: var(--blue); }
+.voice-bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(100,116,139,.3); overflow: hidden; }
+.voice.mine .voice-bar { background: rgba(255,255,255,.35); }
+.voice-bar div { height: 100%; background: var(--blue); transition: width .2s linear; }
+.voice.mine .voice-bar div { background: #fff; }
+.voice-time { font-size: 12px; font-variant-numeric: tabular-nums; opacity: .8; min-width: 32px; text-align: right; }
+.rec-bar { align-items: center; }
+.rec-cancel { width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); color: var(--sub); font-size: 16px; }
+.rec-info { flex: 1; display: flex; align-items: center; gap: 8px; padding: 0 14px; height: 42px; border-radius: 21px; background: #fef2f2; color: #b91c1c; font-size: 15px; }
+.rec-info b { font-variant-numeric: tabular-nums; }
+.rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; animation: recblink 1s ease-in-out infinite; }
+@keyframes recblink { 50% { opacity: .25; } }
+[data-theme="dark"] .rec-info { background: #450a0a; color: #fecaca; }
